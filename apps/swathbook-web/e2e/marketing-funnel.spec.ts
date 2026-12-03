@@ -35,5 +35,5 @@ test("the no-show calculator updates as you type", async ({ page }) => {
     await expect(jobsLost).toHaveText("1200");
 
     // Units are part of each field's accessible name.
-    await expect(page.getByRole("spinbutton", { name: "Deposit you'd ask for (as a percent of the price)" })).toBeVisible();
+    await expect(page.getByRole("spinbutton", { name: "Deposit you'd ask for as a percent of the price" })).toBeVisible();
 });

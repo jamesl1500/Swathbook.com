@@ -5,7 +5,7 @@ import { Field, Input } from "@/components/ui/field";
 import { clampNoShowInput, defaultNoShowInputs, noShowCost, noShowLimits, type NoShowInputs } from "@/libs/marketing/no-show-cost";
 import { formatCents } from "@/libs/utils";
 
-/** `unit` completes the accessible name, since the visible $ / % / min marks are decorative. */
+/** `unit` completes the input's accessible name, since the visible $ / % / min marks are decorative. */
 const fields: Array<{ key: keyof NoShowInputs; label: string; unit?: string; hint: string; suffix?: string; prefix?: string; step?: number }> = [
   { key: "jobsPerWeek", label: "Jobs per week", hint: "Across your whole business." },
   { key: "averagePrice", label: "Average job price", unit: "in dollars", hint: "What a typical job brings in.", prefix: "$" },
@@ -33,12 +33,7 @@ export function NoShowCalculator() {
           return (
             <Field
               key={field.key}
-              label={
-                <>
-                  {field.label}
-                  {field.unit ? <span className="sr-only"> ({field.unit})</span> : null}
-                </>
-              }
+              label={field.label}
               htmlFor={id}
               hint={field.hint}
             >
@@ -50,7 +45,7 @@ export function NoShowCalculator() {
                 ) : null}
                 <Input
                   id={id}
-                  aria-label={`${field.label}${field.prefix === "$" ? " in dollars" : field.suffix === "%" ? " in percent" : field.suffix === "min" ? " in minutes" : ""}`}
+                  aria-label={field.unit ? `${field.label} ${field.unit}` : undefined}
                   type="number"
                   inputMode="decimal"
                   min={0}
