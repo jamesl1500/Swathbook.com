@@ -43,6 +43,8 @@ export type OnboardingDefaults = {
   firstName: string;
   businessName: string;
   slug: string;
+  /** Preselected trade (a draft's, or the one picked on a landing page). */
+  trade?: string;
   /** The user already runs a business and is adding another. */
   isAdditionalBusiness?: boolean;
 };
@@ -68,7 +70,7 @@ export function OnboardingWizard({ defaults }: { defaults: OnboardingDefaults })
     mode: "onTouched",
     defaultValues: {
       businessName: defaults.businessName,
-      trade: "",
+      trade: defaults.trade ?? "",
       phone: "",
       slug: defaults.slug,
       services: [],

@@ -21,6 +21,8 @@ export type CurrentUser = {
     fullName: string;
     /** Booking link the user asked for at signup, if any. */
     desiredSlug: string;
+    /** Trade picked on a /for/<trade> landing page before signing up, if any. */
+    desiredTrade: string;
 };
 
 export type MemberRole = "owner" | "admin" | "crew";
@@ -51,6 +53,7 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
         email: typeof claims.email === "string" ? claims.email : "",
         fullName: typeof metadata.full_name === "string" ? metadata.full_name : "",
         desiredSlug: typeof metadata.desired_slug === "string" ? metadata.desired_slug : "",
+        desiredTrade: typeof metadata.desired_trade === "string" ? metadata.desired_trade : "",
     };
 }
 

@@ -3,7 +3,9 @@ import { cacheLife } from "next/cache";
 import { siteConfig } from "@/libs/globals/site";
 import { listDirectoryTrades } from "@/libs/business-directory";
 import { findDirectoryTrade } from "@/libs/marketing/directory";
-import { businessPagePath, routes, tradeDirectoryPath } from "@/libs/routes";
+import { guides } from "@/libs/marketing/guides";
+import { tradePages as tradeLandingPages } from "@/libs/marketing/trade-pages";
+import { businessPagePath, guidePath, routes, tradeDirectoryPath, tradeLandingPath } from "@/libs/routes";
 import { createAdminClient, hasAdminClient } from "@/libs/supabase/admin";
 import { publicAssetUrl } from "@/libs/supabase/storage";
 
@@ -13,6 +15,11 @@ const pages: Array<{ path: string; priority: number; changeFrequency: "weekly" |
   { path: routes.industries, priority: 0.9, changeFrequency: "monthly" },
   { path: routes.pricing, priority: 0.9, changeFrequency: "monthly" },
   { path: routes.findBusinesses, priority: 0.8, changeFrequency: "weekly" },
+  // Landing pages for owners in each trade, and the guides that feed them.
+  ...tradeLandingPages.map((page) => ({ path: tradeLandingPath(page.id), priority: 0.8, changeFrequency: "monthly" as const })),
+  { path: routes.guides, priority: 0.7, changeFrequency: "weekly" },
+  ...guides.map((guide) => ({ path: guidePath(guide.slug), priority: 0.6, changeFrequency: "monthly" as const })),
+  { path: routes.noShowCalculator, priority: 0.7, changeFrequency: "yearly" },
   { path: routes.about, priority: 0.6, changeFrequency: "yearly" },
   { path: routes.contact, priority: 0.5, changeFrequency: "yearly" },
   { path: routes.investors, priority: 0.4, changeFrequency: "monthly" },

@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { getPostAuthPath } from "@/libs/auth";
+import { findTrade } from "@/libs/marketing/content";
 import { routes, safeNextPath } from "@/libs/routes";
 import { getSiteUrl } from "@/libs/site-url";
 import { createClient } from "@/libs/supabase/server";
@@ -65,6 +66,8 @@ export async function signUp(_prev: AuthFormState, formData: FormData): Promise<
     }
 
     const { fullName, email, password, slug } = parsed.data;
+    // From a trade landing page: onboarding starts on that trade's starter menu.
+    const trade = findTrade(text(formData, "trade"))?.id ?? null;
     // e.g. a team invite: after confirming, land back on it instead of onboarding.
     const next = safeNextPath(text(formData, "next")) ?? routes.onboarding;
     const supabase = await createClient();
@@ -73,7 +76,7 @@ export async function signUp(_prev: AuthFormState, formData: FormData): Promise<
         password,
         options: {
             emailRedirectTo: `${await getSiteUrl()}${routes.authConfirm}?next=${encodeURIComponent(next)}`,
-            data: { full_name: fullName, desired_slug: slug || null },
+            data: { full_name: fullName, desired_slug: slug || null, desired_trade: trade },
         },
     });
 
