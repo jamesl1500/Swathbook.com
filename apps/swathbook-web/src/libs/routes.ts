@@ -17,6 +17,8 @@ export const routes = {
     investors: "/investors",
     terms: "/terms",
     privacy: "/privacy",
+    guides: "/guides",
+    noShowCalculator: "/tools/no-show-calculator",
 
     login: "/auth/login",
     signup: "/auth/signup",
@@ -56,6 +58,11 @@ export const routes = {
     feedbackInbox: "/admin/feedback",
     investorInbox: "/admin/investors",
 } as const;
+
+/** The landing page for owners in one trade, e.g. /for/lawn-care. */
+export const tradeLandingPath = (trade: string) => `/for/${trade}`;
+/** One guide, e.g. /guides/plan-a-service-route. */
+export const guidePath = (slug: string) => `${routes.guides}/${slug}`;
 
 /** The public directory of businesses in one trade, e.g. /businesses/lawn-care. */
 export const tradeDirectoryPath = (trade: string) => `${routes.findBusinesses}/${trade}`;

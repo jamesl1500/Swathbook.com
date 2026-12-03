@@ -20,6 +20,7 @@ export function SignupForm() {
       <Suspense>
         <ClaimedSlug fallback={state.values?.slug} />
         <HiddenParamInput name="next" />
+        <HiddenParamInput name="trade" />
       </Suspense>
 
       <FormMessage>{state.error}</FormMessage>

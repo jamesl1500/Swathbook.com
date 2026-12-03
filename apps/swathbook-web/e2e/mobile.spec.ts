@@ -72,7 +72,7 @@ async function checkLayout(page: Page, path: string, ready: (page: Page) => Prom
 }
 
 test.describe("public pages on phones and tablets", () => {
-    for (const path of ["/", "/features", "/industries", "/pricing", "/about", "/contact", "/investors", "/privacy", "/terms", "/auth/login", "/auth/signup"]) {
+    for (const path of ["/", "/features", "/industries", "/pricing", "/about", "/contact", "/investors", "/privacy", "/terms", "/for/mobile-detailing", "/guides", "/guides/get-more-bookings-from-google", "/tools/no-show-calculator", "/auth/login", "/auth/signup"]) {
         test(`${path} fits`, async ({ page }) => {
             await checkLayout(page, path);
         });

@@ -47,6 +47,7 @@ async function OnboardingGate({ searchParams }: { searchParams: PageProps<"/onbo
         businessName: draft?.name ?? "",
         // The link claimed at signup only applies to someone's first business.
         slug: draft?.slug ?? (hasLiveBusiness ? "" : user.desiredSlug),
+        trade: draft?.trade ?? (hasLiveBusiness ? "" : user.desiredTrade),
         isAdditionalBusiness: hasLiveBusiness,
       }}
     />

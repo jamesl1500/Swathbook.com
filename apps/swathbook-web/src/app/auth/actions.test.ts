@@ -91,9 +91,18 @@ describe("signUp", () => {
             password: "long-enough",
             options: {
                 emailRedirectTo: "http://localhost:3000/auth/confirm?next=%2Fonboarding",
-                data: { full_name: "Dana Field", desired_slug: "green-acres" },
+                data: { full_name: "Dana Field", desired_slug: "green-acres", desired_trade: null },
             },
         });
+    });
+
+    it("remembers a trade picked on a landing page, but only a real one", async () => {
+        state.supabase.auth.signUp.mockResolvedValue({ data: { user: { id: "u1" }, session: null }, error: null });
+        await expectRedirect(signUp({}, form({ ...valid, trade: "pool-service" })), "/auth/verify_email?email=dana%40example.com");
+        expect(state.supabase.auth.signUp.mock.calls[0][0].options.data.desired_trade).toBe("pool-service");
+
+        await expectRedirect(signUp({}, form({ ...valid, trade: "<script>" })), "/auth/verify_email?email=dana%40example.com");
+        expect(state.supabase.auth.signUp.mock.calls[1][0].options.data.desired_trade).toBeNull();
     });
 
     it("goes straight to onboarding when confirmation is off", async () => {

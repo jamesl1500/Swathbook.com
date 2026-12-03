@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Plus } from "lucide-react";
 import { pageMetadata } from "@/libs/seo";
-import { routes } from "@/libs/routes";
+import { routes, tradeLandingPath } from "@/libs/routes";
+import { Photo } from "@/components/marketing/photo";
+import { findTradePage } from "@/libs/marketing/trade-pages";
 import { CtaBand } from "@/components/marketing/cta-band";
 import { TradeMosaicAside } from "@/components/marketing/hero-asides";
 import { Container, PageHero, SectionHeading } from "@/components/marketing/section";
@@ -40,31 +42,52 @@ export default function IndustriesPage() {
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {list.map((trade) => {
               const Icon = trade.icon;
+              const landing = findTradePage(trade.id);
               return (
                 <article
                   key={trade.id}
                   id={trade.id}
-                  className="group flex scroll-mt-24 flex-col rounded-[1.75rem] border border-line bg-card p-6 transition-shadow hover:shadow-card"
+                  className="group flex scroll-mt-24 flex-col overflow-hidden rounded-[1.75rem] border border-line bg-card transition-shadow hover:shadow-card"
                 >
-                  <div className="flex items-center gap-3">
-                    <span className="grid size-11 place-items-center rounded-xl bg-brand-50 text-brand-600 transition-colors group-hover:bg-brand-600 group-hover:text-paper">
-                      <Icon className="size-5" aria-hidden="true" />
-                    </span>
-                    <h2 className="text-xl font-bold">{trade.name}</h2>
-                  </div>
-                  <p className="mt-4 flex-1 leading-relaxed text-ink-soft">{trade.blurb}</p>
-                  <div className="mt-5 rounded-xl bg-paper px-4 py-3">
-                    <p className="label-tag text-ink-faint">Starter menu</p>
-                    <ul className="mt-2 space-y-1.5 text-sm">
-                      {trade.sampleServices.map((service) => (
-                        <li key={service.name} className="flex justify-between gap-3">
-                          <span className="truncate">{service.name}</span>
-                          <span className="shrink-0 font-semibold">
-                            {service.price > 0 ? formatPrice(service.price) : "Free"}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
+                  {landing ? (
+                    <Photo
+                      name={landing.photo}
+                      aspect={16 / 9}
+                      credit={false}
+                      sizes="(min-width: 1024px) 22rem, (min-width: 640px) 50vw, 100vw"
+                      className="aspect-video"
+                    />
+                  ) : null}
+                  <div className="flex flex-1 flex-col p-6">
+                    <div className="flex items-center gap-3">
+                      <span className="grid size-11 place-items-center rounded-xl bg-brand-50 text-brand-600 transition-colors group-hover:bg-brand-600 group-hover:text-paper">
+                        <Icon className="size-5" aria-hidden="true" />
+                      </span>
+                      <h2 className="text-xl font-bold">{trade.name}</h2>
+                    </div>
+                    <p className="mt-4 flex-1 leading-relaxed text-ink-soft">{trade.blurb}</p>
+                    <div className="mt-5 rounded-xl bg-paper px-4 py-3">
+                      <p className="label-tag text-ink-faint">Starter menu</p>
+                      <ul className="mt-2 space-y-1.5 text-sm">
+                        {trade.sampleServices.map((service) => (
+                          <li key={service.name} className="flex justify-between gap-3">
+                            <span className="truncate">{service.name}</span>
+                            <span className="shrink-0 font-semibold">
+                              {service.price > 0 ? formatPrice(service.price) : "Free"}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    {landing ? (
+                      <Link
+                        href={tradeLandingPath(trade.id)}
+                        className="mt-4 inline-flex min-h-11 items-center gap-1.5 font-semibold text-brand-600 hover:text-brand-700"
+                      >
+                        Swathbook for {landing.audience}
+                        <ArrowRight className="size-4" aria-hidden="true" />
+                      </Link>
+                    ) : null}
                   </div>
                 </article>
               );
