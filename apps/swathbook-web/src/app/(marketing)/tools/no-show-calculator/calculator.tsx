@@ -5,13 +5,13 @@ import { Field, Input } from "@/components/ui/field";
 import { defaultNoShowInputs, noShowCost, type NoShowInputs } from "@/libs/marketing/no-show-cost";
 import { formatCents } from "@/libs/utils";
 
-const fields: Array<{ key: keyof NoShowInputs; label: string; hint: string; suffix?: string; prefix?: string; step?: number }> = [
-  { key: "jobsPerWeek", label: "Jobs per week", hint: "Across your whole business." },
-  { key: "averagePrice", label: "Average job price", hint: "What a typical job brings in.", prefix: "$" },
-  { key: "noShowPercent", label: "No-shows and late cancels", hint: "Jobs you can't refill in time. 2 to 10% is common.", suffix: "%", step: 0.5 },
-  { key: "wastedDriveMinutes", label: "Wasted drive per no-show", hint: "There and back, in minutes.", suffix: "min" },
-  { key: "driveCostPerHour", label: "Cost of an hour on the road", hint: "Fuel, wear and your time.", prefix: "$" },
-  { key: "depositPercent", label: "Deposit you'd ask for", hint: "Of the job price, paid at booking.", suffix: "%" },
+const fields: Array<{ key: keyof NoShowInputs; label: string; hint: string; max: number; suffix?: string; prefix?: string; step?: number }> = [
+  { key: "jobsPerWeek", label: "Jobs per week", hint: "Across your whole business.", max: 500 },
+  { key: "averagePrice", label: "Average job price", hint: "What a typical job brings in.", prefix: "$", max: 100_000 },
+  { key: "noShowPercent", label: "No-shows and late cancels", hint: "Jobs you can't refill in time. 2 to 10% is common.", suffix: "%", step: 0.5, max: 100 },
+  { key: "wastedDriveMinutes", label: "Wasted drive per no-show", hint: "There and back, in minutes.", suffix: "min", max: 600 },
+  { key: "driveCostPerHour", label: "Cost of an hour on the road", hint: "Fuel, wear and your time.", prefix: "$", max: 1_000 },
+  { key: "depositPercent", label: "Deposit you'd ask for", hint: "Of the job price, paid at booking.", suffix: "%", max: 100 },
 ];
 
 /** Recalculates as you type; nothing is sent anywhere. */
@@ -29,8 +29,14 @@ export function NoShowCalculator() {
       <form className="grid gap-5 rounded-[1.75rem] border border-line bg-card p-6 sm:grid-cols-2 sm:p-8" onSubmit={(event) => event.preventDefault()}>
         {fields.map((field) => {
           const id = `calc-${field.key}`;
+          const value = Number(inputs[field.key]);
+          const estimatedValue = Number.isFinite(value) ? Math.min(field.max, Math.max(0, value)) : 0;
+          const error =
+            !Number.isFinite(value) || value < 0 || value > field.max
+              ? `The estimate uses ${estimatedValue}; enter a value from 0 to ${field.max}.`
+              : undefined;
           return (
-            <Field key={field.key} label={field.label} htmlFor={id} hint={field.hint}>
+            <Field key={field.key} label={field.label} htmlFor={id} hint={field.hint} error={error}>
               <div className="relative">
                 {field.prefix ? (
                   <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-soft" aria-hidden="true">
@@ -43,9 +49,12 @@ export function NoShowCalculator() {
                   type="number"
                   inputMode="decimal"
                   min={0}
+                  max={field.max}
                   step={field.step ?? 1}
                   value={inputs[field.key]}
                   onChange={(event) => setInputs((current) => ({ ...current, [field.key]: event.target.value }))}
+                  aria-invalid={Boolean(error)}
+                  aria-describedby={error ? `${id}-error` : undefined}
                   className={field.prefix ? "pl-8" : field.suffix ? "pr-12" : undefined}
                 />
                 {field.suffix ? (
