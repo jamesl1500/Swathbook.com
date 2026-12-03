@@ -19,11 +19,15 @@ Requires Node 24, pnpm and Docker (for the local Supabase stack).
 | `pnpm db:test` | Database tests: RLS, grants, triggers and functions (`supabase/tests`) |
 | `pnpm db:push` | Apply new migrations to the linked hosted project (uses this repo's Supabase CLI) |
 | `pnpm db:types` | Regenerate the database types after schema changes (written to the web app; the client app re-exports them) |
-| `pnpm test` | Unit and component tests (Vitest), for the web app and the customer app |
+| `pnpm lint` | ESLint for the web app and both Expo apps |
+| `pnpm typecheck` | TypeScript checks for every app and `packages/mobile` (the web app generates its route types first) |
+| `pnpm test` | Unit and component tests (Vitest), for the web app, both Expo apps and `packages/mobile` |
 | `pnpm stripe:listen` | Forward the Swathbook sandbox's Stripe events (platform and connected accounts) to the local web app's webhook. Set `STRIPE_WEBHOOK_SECRET` to the `whsec_` it prints, in the shell that runs the web app |
 | `pnpm app` | Start the customer app's Expo dev server (press i, a or w) |
 | `pnpm owner` | Start the business app's Expo dev server |
 | `pnpm test:e2e` | End-to-end tests (Playwright) against a production build wired to local Supabase; needs `pnpm db:start` first |
+
+CI (`.github/workflows/ci.yml`) runs on every pull request and every push to `main`: lint, typecheck and unit tests; the database tests on a fresh local Supabase, plus a check that `database.types.ts` matches the migrations; and the Playwright suite. A failed e2e run uploads its Playwright report as a build artifact.
 
 E2E tests read real confirmation and password-reset emails from Mailpit. The email templates in `supabase/templates` are the ones to paste into the hosted project's Auth > Email Templates. That includes **Magic Link** (`magic_link.html`), which carries the customer app's sign-in code. Confirm Signup (`confirmation.html`) shows the code to app sign-ups and the usual link to everyone else.
 

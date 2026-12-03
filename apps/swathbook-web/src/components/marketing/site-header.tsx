@@ -11,7 +11,7 @@ export function SiteHeader() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-4 sm:px-6">
         <Logo />
 
-        <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
           {navLinks.map((link) => (
             <Link
               key={link.href}
@@ -23,9 +23,10 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-2 md:flex">
-          {/* Only where there's room; phones and tablets get it in the menu and footer. */}
-          <span className="hidden lg:contents">
+        {/* The full bar needs a laptop's width; phones and tablets use the menu. */}
+        <div className="hidden items-center gap-2 lg:flex">
+          {/* Only on wide screens; elsewhere it's in the menu and the footer. */}
+          <span className="hidden xl:contents">
             <Link href={routes.customerJobs} className={buttonStyles({ variant: "ghost", size: "sm" })}>
               My bookings
             </Link>

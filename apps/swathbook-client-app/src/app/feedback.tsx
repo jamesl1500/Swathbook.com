@@ -17,7 +17,7 @@ export default function SendFeedbackScreen() {
     return (
       <Screen edges={[]}>
         <SignInPrompt icon={MessageSquareHeart} title="Tell us what you think">
-          Sign in to send feedback. It goes straight to the team building Swathbook, and you'll see their replies here.
+          Sign in to send feedback. It goes straight to the team building Swathbook, and you&rsquo;ll see their replies here.
         </SignInPrompt>
       </Screen>
     );
