@@ -15,7 +15,6 @@ permissions:
   contents: read
 
 env:
-  NODE_VERSION: "24"
   # Turbo's anonymous usage reporting stays off in CI.
   TURBO_TELEMETRY_DISABLED: "1"
 
@@ -27,15 +26,8 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      # pnpm's version comes from packageManager in package.json.
-      - uses: pnpm/action-setup@v4
-
-      - uses: actions/setup-node@v5
-        with:
-          node-version: ${{ env.NODE_VERSION }}
-          cache: pnpm
-
-      - run: pnpm install --frozen-lockfile
+      # Node 24, pnpm from packageManager, cached store, frozen install.
+      - uses: ./.github/actions/setup
 
       - name: Lint
         run: pnpm lint
@@ -53,14 +45,8 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      - uses: pnpm/action-setup@v4
-
-      - uses: actions/setup-node@v5
-        with:
-          node-version: ${{ env.NODE_VERSION }}
-          cache: pnpm
-
-      - run: pnpm install --frozen-lockfile
+      # Node 24, pnpm from packageManager, cached store, frozen install.
+      - uses: ./.github/actions/setup
 
       # Starts the local stack from supabase/config.toml and applies every migration,
       # so a migration that fails to apply fails here.
@@ -85,14 +71,8 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      - uses: pnpm/action-setup@v4
-
-      - uses: actions/setup-node@v5
-        with:
-          node-version: ${{ env.NODE_VERSION }}
-          cache: pnpm
-
-      - run: pnpm install --frozen-lockfile
+      # Node 24, pnpm from packageManager, cached store, frozen install.
+      - uses: ./.github/actions/setup
 
       - name: Start local Supabase
         run: pnpm db:start
