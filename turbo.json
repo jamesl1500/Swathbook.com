@@ -11,7 +11,9 @@
       "dependsOn": ["^lint"]
     },
     "typecheck": {
-      "dependsOn": ["^typecheck"]
+      "dependsOn": ["^typecheck"],
+      // The Expo apps re-export the web app's generated database types by path.
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/apps/swathbook-web/src/libs/supabase/database.types.ts"]
     },
     "test": {
       "dependsOn": ["^build"]
