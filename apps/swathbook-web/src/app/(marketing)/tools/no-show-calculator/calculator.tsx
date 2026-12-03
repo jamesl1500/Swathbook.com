@@ -2,16 +2,17 @@
 
 import { useState } from "react";
 import { Field, Input } from "@/components/ui/field";
-import { defaultNoShowInputs, noShowCost, type NoShowInputs } from "@/libs/marketing/no-show-cost";
+import { clampNoShowInput, defaultNoShowInputs, noShowCost, noShowLimits, type NoShowInputs } from "@/libs/marketing/no-show-cost";
 import { formatCents } from "@/libs/utils";
 
-const fields: Array<{ key: keyof NoShowInputs; label: string; hint: string; suffix?: string; prefix?: string; step?: number }> = [
+/** `unit` completes the accessible name, since the visible $ / % / min marks are decorative. */
+const fields: Array<{ key: keyof NoShowInputs; label: string; unit?: string; hint: string; suffix?: string; prefix?: string; step?: number }> = [
   { key: "jobsPerWeek", label: "Jobs per week", hint: "Across your whole business." },
-  { key: "averagePrice", label: "Average job price", hint: "What a typical job brings in.", prefix: "$" },
-  { key: "noShowPercent", label: "No-shows and late cancels", hint: "Jobs you can't refill in time. 2 to 10% is common.", suffix: "%", step: 0.5 },
-  { key: "wastedDriveMinutes", label: "Wasted drive per no-show", hint: "There and back, in minutes.", suffix: "min" },
-  { key: "driveCostPerHour", label: "Cost of an hour on the road", hint: "Fuel, wear and your time.", prefix: "$" },
-  { key: "depositPercent", label: "Deposit you'd ask for", hint: "Of the job price, paid at booking.", suffix: "%" },
+  { key: "averagePrice", label: "Average job price", unit: "in dollars", hint: "What a typical job brings in.", prefix: "$" },
+  { key: "noShowPercent", label: "No-shows and late cancels", unit: "as a percent of jobs", hint: "Jobs you can't refill in time. 2 to 10% is common.", suffix: "%", step: 0.5 },
+  { key: "wastedDriveMinutes", label: "Wasted drive per no-show", unit: "in minutes", hint: "There and back, in minutes.", suffix: "min" },
+  { key: "driveCostPerHour", label: "Cost of an hour on the road", unit: "in dollars", hint: "Fuel, wear and your time.", prefix: "$" },
+  { key: "depositPercent", label: "Deposit you'd ask for", unit: "as a percent of the price", hint: "Of the job price, paid at booking.", suffix: "%" },
 ];
 
 /** Recalculates as you type; nothing is sent anywhere. */
@@ -30,7 +31,17 @@ export function NoShowCalculator() {
         {fields.map((field) => {
           const id = `calc-${field.key}`;
           return (
-            <Field key={field.key} label={field.label} htmlFor={id} hint={field.hint}>
+            <Field
+              key={field.key}
+              label={
+                <>
+                  {field.label}
+                  {field.unit ? <span className="sr-only"> ({field.unit})</span> : null}
+                </>
+              }
+              htmlFor={id}
+              hint={field.hint}
+            >
               <div className="relative">
                 {field.prefix ? (
                   <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-soft" aria-hidden="true">
@@ -42,9 +53,16 @@ export function NoShowCalculator() {
                   type="number"
                   inputMode="decimal"
                   min={0}
+                  max={noShowLimits[field.key]}
                   step={field.step ?? 1}
                   value={inputs[field.key]}
-                  onChange={(event) => setInputs((current) => ({ ...current, [field.key]: event.target.value }))}
+                  onChange={(event) => {
+                    // Show the value the estimate actually uses: anything past a bound snaps to it.
+                    const { value } = event.target;
+                    const number = Number(value);
+                    const shown = value === "" || clampNoShowInput(field.key, number) === number ? value : String(clampNoShowInput(field.key, number));
+                    setInputs((current) => ({ ...current, [field.key]: shown }));
+                  }}
                   className={field.prefix ? "pl-8" : field.suffix ? "pr-12" : undefined}
                 />
                 {field.suffix ? (

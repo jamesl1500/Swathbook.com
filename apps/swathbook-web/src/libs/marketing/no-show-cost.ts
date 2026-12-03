@@ -34,18 +34,26 @@ export const defaultNoShowInputs: NoShowInputs = {
     weeksPerYear: 48,
 };
 
-const clamp = (value: number, min: number, max: number) => (Number.isFinite(value) ? Math.min(max, Math.max(min, value)) : min);
+/** The range each input is held to; the calculator's fields use the same bounds. */
+export const noShowLimits: Record<keyof NoShowInputs, number> = {
+    jobsPerWeek: 500,
+    averagePrice: 100_000,
+    noShowPercent: 100,
+    wastedDriveMinutes: 600,
+    driveCostPerHour: 1_000,
+    depositPercent: 100,
+    weeksPerYear: 52,
+};
+
+/** Holds a value to 0..the input's limit; blank or invalid input counts as 0. */
+export function clampNoShowInput(key: keyof NoShowInputs, value: number) {
+    return Number.isFinite(value) ? Math.min(noShowLimits[key], Math.max(0, value)) : 0;
+}
 
 export function noShowCost(raw: NoShowInputs) {
-    const inputs: NoShowInputs = {
-        jobsPerWeek: clamp(raw.jobsPerWeek, 0, 500),
-        averagePrice: clamp(raw.averagePrice, 0, 100_000),
-        noShowPercent: clamp(raw.noShowPercent, 0, 100),
-        wastedDriveMinutes: clamp(raw.wastedDriveMinutes, 0, 600),
-        driveCostPerHour: clamp(raw.driveCostPerHour, 0, 1_000),
-        depositPercent: clamp(raw.depositPercent, 0, 100),
-        weeksPerYear: clamp(raw.weeksPerYear, 0, 52),
-    };
+    const inputs = Object.fromEntries(
+        (Object.keys(noShowLimits) as Array<keyof NoShowInputs>).map((key) => [key, clampNoShowInput(key, raw[key])]),
+    ) as NoShowInputs;
     const noShowsPerYear = (inputs.jobsPerWeek * inputs.weeksPerYear * inputs.noShowPercent) / 100;
     const priceCents = Math.round(inputs.averagePrice * 100);
     const lostRevenueCents = Math.round(noShowsPerYear * priceCents);

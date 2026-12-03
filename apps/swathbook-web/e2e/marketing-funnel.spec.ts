@@ -28,4 +28,12 @@ test("the no-show calculator updates as you type", async ({ page }) => {
     await expect(jobsLost).toHaveText("48");
     await page.getByLabel("Jobs per week").fill("40");
     await expect(jobsLost).toHaveText("96");
+
+    // Past a bound, the field shows the value the estimate uses.
+    await page.getByLabel("Jobs per week").fill("600");
+    await expect(page.getByLabel("Jobs per week")).toHaveValue("500");
+    await expect(jobsLost).toHaveText("1200");
+
+    // Units are part of each field's accessible name.
+    await expect(page.getByRole("spinbutton", { name: "Deposit you'd ask for (as a percent of the price)" })).toBeVisible();
 });
