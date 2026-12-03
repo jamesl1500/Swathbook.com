@@ -39,6 +39,7 @@ export function NoShowCalculator() {
                 ) : null}
                 <Input
                   id={id}
+                  aria-label={`${field.label}${field.prefix === "$" ? " in dollars" : field.suffix === "%" ? " in percent" : field.suffix === "min" ? " in minutes" : ""}`}
                   type="number"
                   inputMode="decimal"
                   min={0}
