@@ -18,7 +18,7 @@ dependencies = [
 ]
 
 [project.scripts]
-swathbook-api = "swathbook_api:main"
+swathbook-api = "swathbook_api.cli:run"
 
 [tool.fastapi]
 entrypoint = "swathbook_api.main:app"
