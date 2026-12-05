@@ -1,6 +1,8 @@
 # Database Core Configuration
+from collections.abc import Iterator
+
 from sqlalchemy import create_engine
-from sqlalchemy.orm import DeclarativeBase, sessionmaker
+from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
 from swathbook_api.config.config import Config
 
@@ -18,3 +20,9 @@ SessionLocal = sessionmaker(autoflush=False, bind=engine)
 # Base class for all models (SQLAlchemy 2.x typed style)
 class Base(DeclarativeBase):
     pass
+
+
+# FastAPI dependency: one session per request, always closed afterwards
+def get_db() -> Iterator[Session]:
+    with SessionLocal() as session:
+        yield session

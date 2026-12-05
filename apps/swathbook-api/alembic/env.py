@@ -31,6 +31,7 @@ if config.config_file_name is not None:
 # Every model module must be imported here, or its table is invisible to
 # alembic and autogenerate will propose dropping it.
 from swathbook_api.core.database import Base
+from swathbook_api.modules.auth import model as auth_model  # noqa: F401
 from swathbook_api.modules.users import model as users_model  # noqa: F401
 
 target_metadata = Base.metadata

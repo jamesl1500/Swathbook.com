@@ -33,6 +33,11 @@ class User(Base):
     )
     is_active: Mapped[bool] = mapped_column(server_default=true())
 
+    # bcrypt hash. Null means the account has no password set yet.
+    password_hash: Mapped[str | None] = mapped_column(String(60))
+    # Null until the user proves they own the email address
+    email_confirmed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
     # timezone=True gives TIMESTAMPTZ; the database fills these in, not Python
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
