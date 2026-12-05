@@ -20,7 +20,7 @@ import { Container, Eyebrow, SectionHeading } from "@/components/marketing/secti
 import { TradeMarquee } from "@/components/marketing/trade-marquee";
 import { siteConfig } from "@/libs/globals/site";
 import { patchwork, pillars, standoutFeatures, supportingFeatures, trades } from "@/libs/marketing/content";
-import { routes } from "@/libs/routes";
+import { routes, tradeLandingPath } from "@/libs/routes";
 import { faqJsonLd, softwareJsonLd } from "@/libs/seo";
 import { formatPrice } from "@/libs/utils";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -339,7 +339,7 @@ function TradesGrid() {
             return (
               <li key={trade.id}>
                 <Link
-                  href={`${routes.industries}#${trade.id}`}
+                  href={tradeLandingPath(trade.id)}
                   className="group flex h-full flex-col gap-3 rounded-[1.25rem] border border-line bg-card p-4 transition-shadow hover:shadow-card sm:p-5"
                 >
                   <span className="grid size-10 place-items-center rounded-xl bg-brand-600 text-paper transition-colors group-hover:bg-sun group-hover:text-ink">

@@ -1,0 +1,32 @@
+name: Set up Node, pnpm and dependencies
+description: Node 24, pnpm via Corepack (version from packageManager), a cached pnpm store, and a frozen-lockfile install.
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v5
+      with:
+        node-version: "24"
+        # setup-node would otherwise cache for the packageManager it finds in
+        # package.json, before pnpm exists. The pnpm store is cached below.
+        package-manager-cache: false
+
+    # Corepack ships with Node 24 and installs the pnpm version pinned in
+    # package.json's packageManager, so no third-party setup action is needed.
+    - name: Enable pnpm
+      shell: bash
+      run: |
+        corepack enable
+        echo "PNPM_STORE=$(pnpm store path --silent)" >> "$GITHUB_ENV"
+      env:
+        COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
+
+    - uses: actions/cache@v4
+      with:
+        path: ${{ env.PNPM_STORE }}
+        key: pnpm-store-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+        restore-keys: pnpm-store-${{ runner.os }}-
+
+    - name: Install dependencies
+      shell: bash
+      run: pnpm install --frozen-lockfile

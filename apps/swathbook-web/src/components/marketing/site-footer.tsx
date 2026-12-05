@@ -11,6 +11,8 @@ const columns = [
     links: [
       { href: routes.features, label: "Features" },
       { href: routes.pricing, label: "Pricing" },
+      { href: routes.guides, label: "Guides" },
+      { href: routes.noShowCalculator, label: "No-show calculator" },
       { href: routes.signup, label: "Get your link" },
       { href: routes.login, label: "Log in" },
     ],

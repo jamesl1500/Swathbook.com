@@ -19,7 +19,7 @@ describe("buildContentSecurityPolicy", () => {
         expect(production["script-src"]).not.toContain("'unsafe-eval'");
         expect(production["connect-src"]).toEqual(expect.arrayContaining(["https://abc.supabase.co", "wss://abc.supabase.co", "https://api.stripe.com"]));
         expect(production["frame-src"]).toEqual(expect.arrayContaining(["https://js.stripe.com", "https://hooks.stripe.com"]));
-        expect(production["img-src"]).toEqual(expect.arrayContaining(["https://abc.supabase.co", "data:", "https://maps.gstatic.com"]));
+        expect(production["img-src"]).toEqual(expect.arrayContaining(["https://abc.supabase.co", "data:", "https://maps.gstatic.com", "https://images.unsplash.com"]));
     });
 
     it("allows the Google tag to load and report", () => {

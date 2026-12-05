@@ -12,11 +12,14 @@ export function ClaimLinkForm({
   className,
   tone = "light",
   id = "claim-slug",
+  trade,
 }: {
   className?: string;
   tone?: "light" | "dark";
   /** Unique per page when the form appears more than once. */
   id?: string;
+  /** Trade id, carried through signup so onboarding starts on its starter menu. */
+  trade?: string;
 }) {
   return (
     <Form
@@ -27,6 +30,7 @@ export function ClaimLinkForm({
         className,
       )}
     >
+      {trade ? <input type="hidden" name="trade" value={trade} /> : null}
       <label htmlFor={id} className="shrink-0 font-mono text-sm text-ink-faint">
         {siteConfig.bookingLinkPrefix}
       </label>

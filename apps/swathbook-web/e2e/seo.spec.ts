@@ -8,7 +8,22 @@ import { uniqueSlug } from "./support/data";
  * and valid structured data. Private pages must stay out of the index.
  */
 const SITE = "https://www.swathbook.com";
-const MARKETING = ["/", "/features", "/industries", "/pricing", "/about", "/contact", "/privacy", "/terms"];
+const MARKETING = [
+    "/",
+    "/features",
+    "/industries",
+    "/pricing",
+    "/about",
+    "/contact",
+    "/privacy",
+    "/terms",
+    "/for/lawn-care",
+    "/for/house-cleaning",
+    "/for/plumbing",
+    "/guides",
+    "/guides/stop-no-shows-with-deposits",
+    "/tools/no-show-calculator",
+];
 const PRIVATE = ["/auth/login", "/auth/signup", "/auth/forgot_password", "/dashboard", "/onboarding"];
 
 type Seo = {
@@ -138,7 +153,7 @@ test.describe("search: crawl rules", () => {
         // Booking pages (when there are any) are listed under /l/ on the production host.
         const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
         // Trade directories are listed under /businesses/<trade> once they have businesses.
-        for (const loc of locs) expect(loc).toMatch(new RegExp(`^${SITE.replace(/\./g, "\\.")}(/[a-z-]*|/l/[a-z0-9-]+|/businesses/[a-z0-9-]+)?$`));
+        for (const loc of locs) expect(loc).toMatch(new RegExp(`^${SITE.replace(/\./g, "\\.")}(/[a-z-]*|/l/[a-z0-9-]+|/(businesses|for|guides|tools)/[a-z0-9-]+)?$`));
     });
 
     test("private pages are kept out of search two ways", async ({ request }) => {
