@@ -4,6 +4,7 @@ import { Toaster } from "sonner";
 import { siteConfig } from "@/libs/globals/site";
 import { ogImage } from "@/libs/seo";
 import "./globals.css";
+import { Analytics } from '@vercel/analytics/next';
 
 const display = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -77,6 +78,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-dvh">
         {children}
         <Toaster position="top-center" richColors />
+        <Analytics />
       </body>
     </html>
   );
