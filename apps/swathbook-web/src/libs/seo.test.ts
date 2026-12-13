@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { breadcrumbJsonLd, businessJsonLd, businessListJsonLd, businessPageMeta, metaDescription, shortArea } from "./seo";
+import { breadcrumbJsonLd, businessJsonLd, businessListJsonLd, businessPageMeta, metaDescription, planProductJsonLd, shortArea } from "./seo";
+import { PLANS } from "./billing/plans";
+import { pricingTiers } from "./marketing/content";
 
 describe("metaDescription", () => {
     it("keeps short text and collapses whitespace", () => {
@@ -164,5 +166,23 @@ describe("businessListJsonLd", () => {
             numberOfItems: 1,
             itemListElement: [{ "@type": "ListItem", position: 25, name: "Green Acres", url: "https://www.swathbook.com/l/green-acres" }],
         });
+    });
+});
+
+describe("planProductJsonLd", () => {
+    it("publishes each priced plan as a monthly offer matching what Stripe charges", () => {
+        for (const key of ["solo", "crew"] as const) {
+            const data = planProductJsonLd(pricingTiers.find((tier) => tier.slug === key)!);
+            const price = String(PLANS[key].priceCents / 100);
+            expect(data).toMatchObject({
+                "@type": "Product",
+                url: `https://www.swathbook.com/pricing/${key}`,
+                offers: { price, priceCurrency: "USD", priceSpecification: { price, referenceQuantity: { value: 1, unitCode: "MON" } } },
+            });
+        }
+    });
+
+    it("publishes nothing for a plan without a price", () => {
+        expect(planProductJsonLd(pricingTiers.find((tier) => tier.slug === "fleet")!)).toBeNull();
     });
 });

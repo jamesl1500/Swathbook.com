@@ -8,6 +8,7 @@ import { deleteCustomerLogin } from "@/libs/customer-account";
 import { text, type FormState } from "@/libs/forms";
 import { routes, safeNextPath } from "@/libs/routes";
 import { createClient } from "@/libs/supabase/server";
+import { TURNSTILE_FAILED_MESSAGE, TURNSTILE_FIELD, verifyTurnstile } from "@/libs/turnstile";
 import { customerCodeSchema, customerDetailsSchema, customerEmailSchema } from "@/libs/validation/customer";
 
 export type CustomerSignInState = {
@@ -55,6 +56,9 @@ export async function customerSignIn(prev: CustomerSignInState, formData: FormDa
             return { step: "email", email: text(formData, "email"), fieldErrors: z.flattenError(parsed.error).fieldErrors };
         }
         const { email } = parsed.data;
+        if (!(await verifyTurnstile(formData.get(TURNSTILE_FIELD)))) {
+            return { step: intent === "resend" ? "code" : "email", email, error: TURNSTILE_FAILED_MESSAGE };
+        }
         const error = await sendCode(email);
         if (error) {
             if (rateLimited(error)) {

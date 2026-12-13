@@ -3,6 +3,7 @@
 import { useSearchParams } from "next/navigation";
 import { Suspense, useActionState } from "react";
 import { Link2 } from "lucide-react";
+import { Turnstile } from "@/components/security/turnstile";
 import { Field, FormMessage, Input } from "@/components/ui/field";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { siteConfig } from "@/libs/globals/site";
@@ -54,6 +55,8 @@ export function SignupForm() {
           aria-describedby={errors.password ? "password-error" : undefined}
         />
       </Field>
+
+      <Turnstile resetKey={state} />
 
       <SubmitButton size="lg" className="w-full" pendingLabel="Creating your account…">
         Create account

@@ -10,8 +10,8 @@
 
 import type { Metadata } from "next";
 import { siteConfig } from "./globals/site";
-import { businessPagePath } from "./routes";
-import { faqs, pricingTiers } from "./marketing/content";
+import { businessPagePath, planPath } from "./routes";
+import { faqs, pricingTiers, tierPrice, type PricingTier } from "./marketing/content";
 
 export const ogImage = {
     url: "/opengraph-image",
@@ -89,16 +89,47 @@ export const softwareJsonLd = {
     url: siteConfig.url,
     publisher: { "@id": organizationId },
     // Derived from the pricing table so the two never drift apart.
-    offers: pricingTiers
-        .filter((tier) => tier.price.startsWith("$"))
-        .map((tier) => ({
-            "@type": "Offer",
-            name: tier.name,
-            price: tier.price.replace(/[^0-9.]/g, ""),
-            priceCurrency: "USD",
-            description: tier.description,
-        })),
+    offers: pricingTiers.flatMap((tier) => {
+        const price = tierPrice(tier);
+        return price ? [{ "@type": "Offer", name: tier.name, price, priceCurrency: "USD", description: tier.description }] : [];
+    }),
 };
+
+/**
+ * schema.org Product for one plan's pricing page: a monthly subscription. Null
+ * for a plan priced by agreement, since Google requires a price, rating or
+ * review on a Product and we publish none of those for it.
+ */
+export function planProductJsonLd(tier: PricingTier) {
+    const price = tierPrice(tier);
+    if (!price) return null;
+    const url = `${siteConfig.url}${planPath(tier.slug)}`;
+    return {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "@id": `${url}#product`,
+        name: `${siteConfig.name} ${tier.name}`,
+        description: tier.description,
+        url,
+        image: `${siteConfig.url}${ogImage.url}`,
+        brand: { "@type": "Brand", name: siteConfig.name },
+        offers: {
+            "@type": "Offer",
+            url,
+            price,
+            priceCurrency: "USD",
+            availability: "https://schema.org/InStock",
+            // Billed every month, not once.
+            priceSpecification: {
+                "@type": "UnitPriceSpecification",
+                price,
+                priceCurrency: "USD",
+                referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "MON" },
+            },
+            seller: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
+        },
+    };
+}
 
 export function faqJsonLd(items: Array<{ question: string; answer: string }> = faqs) {
     return {

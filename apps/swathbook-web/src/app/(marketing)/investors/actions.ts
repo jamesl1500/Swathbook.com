@@ -5,6 +5,7 @@ import { siteConfig } from "@/libs/globals/site";
 import { investorInterestSchema } from "@/libs/investors";
 import { RATE_LIMITED_MESSAGE, allowRequest } from "@/libs/rate-limit";
 import { createAdminClient, hasAdminClient } from "@/libs/supabase/admin";
+import { TURNSTILE_FAILED_MESSAGE, TURNSTILE_FIELD, verifyTurnstile } from "@/libs/turnstile";
 
 const THANKS = "Thanks! We've got your details and will be in touch personally, usually within a few days.";
 
@@ -30,6 +31,8 @@ export async function registerInvestorInterest(_prev: FormState, formData: FormD
 
     if (!hasAdminClient()) return { error: `We couldn't send that right now. Email us at ${siteConfig.supportEmail} instead.` };
     if (!(await allowRequest("investorInterest"))) return { error: RATE_LIMITED_MESSAGE };
+
+    if (!(await verifyTurnstile(formData.get(TURNSTILE_FIELD)))) return { error: TURNSTILE_FAILED_MESSAGE };
 
     const { fullName, email, firm, investorType, checkSize, accredited, message } = parsed.data;
     const { error } = await createAdminClient().from("investor_interest").insert({

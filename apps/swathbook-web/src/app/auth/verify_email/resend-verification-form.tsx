@@ -2,6 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { useActionState } from "react";
+import { Turnstile } from "@/components/security/turnstile";
 import { Field, FormMessage, Input } from "@/components/ui/field";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { resendVerification, type AuthFormState } from "../actions";
@@ -32,6 +33,8 @@ export function ResendVerificationForm() {
           />
         </Field>
       )}
+
+      <Turnstile resetKey={state} />
 
       <SubmitButton variant="secondary" size="lg" className="w-full" pendingLabel="Sending…">
         Resend confirmation email

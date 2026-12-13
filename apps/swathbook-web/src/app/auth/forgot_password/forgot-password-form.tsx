@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { Turnstile } from "@/components/security/turnstile";
 import { Field, FormMessage, Input } from "@/components/ui/field";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { requestPasswordReset, type AuthFormState } from "../actions";
@@ -26,6 +27,8 @@ export function ForgotPasswordForm() {
           aria-describedby={emailError ? "email-error" : undefined}
         />
       </Field>
+
+      <Turnstile resetKey={state} />
 
       <SubmitButton size="lg" className="w-full" pendingLabel="Sending…">
         {state.success ? "Send it again" : "Send reset link"}

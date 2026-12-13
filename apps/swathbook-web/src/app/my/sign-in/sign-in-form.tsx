@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { useSearchParams } from "next/navigation";
 import { ArrowLeft, Mail, ShieldCheck } from "lucide-react";
+import { Turnstile } from "@/components/security/turnstile";
 import { Field, FormMessage, Input } from "@/components/ui/field";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { customerSignIn, type CustomerSignInState } from "../actions";
@@ -55,6 +56,8 @@ export function CustomerSignInForm() {
               className="font-mono text-lg tracking-[0.2em]"
             />
           </Field>
+          {/* Only "Send a new code" needs it, but it has to be ready by then. */}
+          <Turnstile key="code" resetKey={state} />
           {/* First submit button, so Enter signs in. */}
           <SubmitButton name="intent" value="verify" size="lg" className="w-full" pendingLabel="Signing in…">
             <ShieldCheck className="size-4" aria-hidden="true" />
@@ -100,6 +103,8 @@ export function CustomerSignInForm() {
             aria-describedby={emailError ? "email-error" : undefined}
           />
         </Field>
+        <Turnstile key="email" resetKey={state} />
+
         <SubmitButton name="intent" value="send" size="lg" className="w-full" pendingLabel="Sending…">
           Email me a code
         </SubmitButton>
