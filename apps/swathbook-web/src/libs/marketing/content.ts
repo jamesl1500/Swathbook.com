@@ -340,6 +340,8 @@ export const patchwork = [
 ];
 
 export type PricingTier = {
+    /** The plan's page: /pricing/<slug>. */
+    slug: "solo" | "crew" | "fleet";
     name: string;
     price: string;
     cadence: string;
@@ -352,6 +354,7 @@ export type PricingTier = {
 /** Monthly plans. Every plan also pays 1.25% of customer payments (libs/billing/fees.ts). */
 export const pricingTiers: PricingTier[] = [
     {
+        slug: "solo",
         name: "Solo",
         price: "$29",
         cadence: "per month",
@@ -366,6 +369,7 @@ export const pricingTiers: PricingTier[] = [
         cta: "Start free trial",
     },
     {
+        slug: "crew",
         name: "Crew",
         price: "$79",
         cadence: "per month",
@@ -381,6 +385,7 @@ export const pricingTiers: PricingTier[] = [
         highlighted: true,
     },
     {
+        slug: "fleet",
         name: "Fleet",
         price: "Let's talk",
         cadence: "",
@@ -395,6 +400,11 @@ export const pricingTiers: PricingTier[] = [
         cta: "Contact sales",
     },
 ];
+
+/** The tier's monthly price as a plain number ("29"), or null when it's priced by agreement. */
+export function tierPrice(tier: Pick<PricingTier, "price">) {
+    return tier.price.startsWith("$") ? tier.price.replace(/[^0-9.]/g, "") : null;
+}
 
 export const faqs = [
     {

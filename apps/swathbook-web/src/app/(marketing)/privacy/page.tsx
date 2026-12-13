@@ -17,7 +17,7 @@ export default function PrivacyPage() {
   return (
     <LegalPage
       title="Privacy policy"
-      updated="November 23, 2026"
+      updated="December 13, 2026"
       intro={
         <p>
           This policy explains how {legalName} (&ldquo;{name},&rdquo; &ldquo;we&rdquo; or &ldquo;us&rdquo;),{" "}
@@ -88,7 +88,7 @@ export default function PrivacyPage() {
                 items={[
                   "With the Business you book and the team members assigned to your job.",
                   "Publicly, for the details a Business publishes on its booking page or in our directory. A Business's starting address is not shown to customers.",
-                  "With service providers that run parts of the Service: Supabase (database, sign-in and file storage), Stripe (payments and payouts), Google (maps, address lookup, routes, satellite imagery, weather and analytics), Resend (email delivery), and our hosting providers.",
+                  "With service providers that run parts of the Service: Supabase (database, sign-in and file storage), Stripe (payments and payouts), Google (maps, address lookup, routes, satellite imagery, weather and analytics), Resend (email delivery), Cloudflare (Turnstile, which checks that sign-in, booking and contact forms are sent by a person, using information about your browser and connection), and our hosting providers.",
                   "When required by law, or to protect the rights, safety and security of people or the Service.",
                   "As part of a merger, financing, sale or reorganization, subject to this policy's protections.",
                   "With your direction or consent.",

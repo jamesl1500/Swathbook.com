@@ -22,6 +22,7 @@ import { getStripe, hasStripe } from "@/libs/stripe/server";
 import { createAdminClient } from "@/libs/supabase/admin";
 import { sendQueuedEmailsSoon } from "@/libs/email/worker";
 import { createClient } from "@/libs/supabase/server";
+import { TURNSTILE_FAILED_MESSAGE, verifyTurnstile } from "@/libs/turnstile";
 
 export type Slot = { start: string; end: string; neighborDiscountPercent: number };
 
@@ -115,6 +116,7 @@ const bookingSchema = z.object({
     measurement: measurementSchema.nullable().default(null),
     /** Honeypot: real people never see or fill this field. */
     company: z.string().max(0).default(""),
+    turnstileToken: z.string().max(2048).default(""),
 });
 
 export type BookingRequest = z.input<typeof bookingSchema>;
@@ -136,6 +138,8 @@ export async function submitBooking(input: BookingRequest): Promise<BookingResul
     const { slug, serviceIds, start, customer, address, notes, answers, measurement } = parsed.data;
     // A booking holds a slot on someone's calendar: cap how many one visitor can place per business.
     if (!(await allowRequest("booking", { scope: slug.toLowerCase() }))) return { ok: false, error: RATE_LIMITED_MESSAGE, code: "rate_limited" };
+
+    if (!(await verifyTurnstile(parsed.data.turnstileToken))) return { ok: false, error: TURNSTILE_FAILED_MESSAGE, code: "bot_check" };
 
     const placed = await placeBooking({ slug, serviceIds, start, customer, address, notes, answers, measurement });
     if (!placed.ok) return { ok: false, error: placed.error, code: placed.code };

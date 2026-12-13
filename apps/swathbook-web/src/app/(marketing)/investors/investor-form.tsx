@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { CircleCheck } from "lucide-react";
+import { Turnstile } from "@/components/security/turnstile";
 import { Field, FormMessage, Input, Select, inputStyles } from "@/components/ui/field";
 import { SubmitButton } from "@/components/ui/submit-button";
 import type { FormState } from "@/libs/forms";
@@ -93,6 +94,8 @@ export function InvestorForm() {
         <input type="checkbox" name="accredited" className="mt-0.5 size-4 accent-[var(--color-brand-600)]" />
         <span>I&apos;m an accredited investor (or investing through an entity that is).</span>
       </label>
+
+      <Turnstile resetKey={state} />
 
       <SubmitButton className="w-full sm:w-auto" pendingLabel="Sending…">
         Register interest

@@ -1,0 +1,35 @@
+[project]
+name = "swathbook-api"
+version = "0.1.0"
+description = "This project serves as the future Swathbook API since the goal is to move away from Vercel and Supabase, to our own setup using AWS"
+readme = "README.md"
+authors = [
+    { name = "James Latten", email = "jlatten@swathbook.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "alembic>=1.20.1",
+    "bcrypt>=5.1.0",
+    "fastapi[standard]>=0.165.0",
+    "psycopg[binary]>=3.3.9",
+    "pyjwt[crypto]>=2.15.1",
+    "python-dotenv>=1.2.4",
+    "redis>=8.2.0",
+    "slowapi>=0.1.10",
+    "sqlalchemy>=2.1.9",
+]
+
+[project.scripts]
+swathbook-api = "swathbook_api.cli:run"
+
+[tool.fastapi]
+entrypoint = "swathbook_api.main:app"
+
+[build-system]
+requires = ["uv_build>=0.12.3,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]

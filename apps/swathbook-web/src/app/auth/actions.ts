@@ -7,6 +7,7 @@ import { findTrade } from "@/libs/marketing/content";
 import { routes, safeNextPath } from "@/libs/routes";
 import { getSiteUrl } from "@/libs/site-url";
 import { createClient } from "@/libs/supabase/server";
+import { TURNSTILE_FAILED_MESSAGE, TURNSTILE_FIELD, verifyTurnstile } from "@/libs/turnstile";
 import {
     forgotPasswordSchema,
     resetPasswordSchema,
@@ -38,6 +39,10 @@ export async function signIn(_prev: AuthFormState, formData: FormData): Promise<
         return { fieldErrors: z.flattenError(parsed.error).fieldErrors, values };
     }
 
+    if (!(await verifyTurnstile(formData.get(TURNSTILE_FIELD)))) {
+        return { error: TURNSTILE_FAILED_MESSAGE, values };
+    }
+
     const supabase = await createClient();
     const { data, error } = await supabase.auth.signInWithPassword(parsed.data);
 
@@ -63,6 +68,10 @@ export async function signUp(_prev: AuthFormState, formData: FormData): Promise<
     const parsed = signUpSchema.safeParse({ ...values, password: text(formData, "password") });
     if (!parsed.success) {
         return { fieldErrors: z.flattenError(parsed.error).fieldErrors, values };
+    }
+
+    if (!(await verifyTurnstile(formData.get(TURNSTILE_FIELD)))) {
+        return { error: TURNSTILE_FAILED_MESSAGE, values };
     }
 
     const { fullName, email, password, slug } = parsed.data;
@@ -104,6 +113,10 @@ export async function requestPasswordReset(_prev: AuthFormState, formData: FormD
     const parsed = forgotPasswordSchema.safeParse(values);
     if (!parsed.success) {
         return { fieldErrors: z.flattenError(parsed.error).fieldErrors, values };
+    }
+
+    if (!(await verifyTurnstile(formData.get(TURNSTILE_FIELD)))) {
+        return { error: TURNSTILE_FAILED_MESSAGE, values };
     }
 
     const supabase = await createClient();
@@ -152,6 +165,10 @@ export async function resendVerification(_prev: AuthFormState, formData: FormDat
     const parsed = forgotPasswordSchema.safeParse(values);
     if (!parsed.success) {
         return { fieldErrors: z.flattenError(parsed.error).fieldErrors, values };
+    }
+
+    if (!(await verifyTurnstile(formData.get(TURNSTILE_FIELD)))) {
+        return { error: TURNSTILE_FAILED_MESSAGE, values };
     }
 
     const supabase = await createClient();
