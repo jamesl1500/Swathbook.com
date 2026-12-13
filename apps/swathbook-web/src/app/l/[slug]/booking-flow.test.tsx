@@ -220,6 +220,7 @@ describe("BookingFlow", () => {
             answers: [],
             measurement: null,
             company: "",
+            turnstileToken: "",
         });
     });
 

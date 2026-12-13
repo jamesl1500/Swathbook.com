@@ -74,6 +74,9 @@ export default defineConfig({
             STRIPE_WEBHOOK_SECRET: "",
             NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY: "",
             GOOGLE_MAPS_API_KEY: "",
+            // No bot check: tests submit the public forms without calling Cloudflare.
+            NEXT_PUBLIC_TURNSTILE_SITE_KEY: "",
+            TURNSTILE_SECRET_KEY: "",
             // Emails go to the local Mailpit inbox, never to Resend.
             RESEND_API_KEY: "",
             MAILPIT_URL: supabase.mailpitUrl,

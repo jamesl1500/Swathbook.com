@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState, useTransition } from "react";
 import { ArrowLeft, ArrowRight, CalendarCheck, Check, ChevronLeft, ChevronRight, LoaderCircle, MapPin, Ruler, Tag } from "lucide-react";
+import { Turnstile } from "@/components/security/turnstile";
 import { AddressInput, emptyAddress, type AddressValue } from "@/components/booking/address-input";
 import { MeasureMap } from "@/components/booking/measure-map";
 import { PaymentForm } from "@/components/booking/payment-form";
@@ -102,6 +103,9 @@ export function BookingFlow({
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [questionErrors, setQuestionErrors] = useState<Record<string, string>>({});
   const [honeypot, setHoneypot] = useState("");
+  const [turnstileToken, setTurnstileToken] = useState("");
+  // A token works once: bumped after a refused booking to get a fresh one.
+  const [turnstileAttempt, setTurnstileAttempt] = useState(0);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Partial<Record<string, string[]>>>({});
   const [payment, setPayment] = useState<{ token: string; session: PaymentSession } | null>(null);
@@ -222,8 +226,10 @@ export function BookingFlow({
         answers: answersToSend(questions, answers),
         measurement: needsMeasure ? measurementToSend(measurement) : null,
         company: honeypot,
+        turnstileToken,
       });
       if (!result.ok) {
+        setTurnstileAttempt((attempt) => attempt + 1);
         setSubmitError(result.error);
         setFieldErrors(result.fieldErrors ?? {});
         if (result.code === "slot_unavailable") {
@@ -698,6 +704,8 @@ export function BookingFlow({
                 ) : null}
               </dl>
             </div>
+
+            <Turnstile resetKey={turnstileAttempt} onToken={setTurnstileToken} />
 
             <StepNav onBack={() => go("time")}>
               <button

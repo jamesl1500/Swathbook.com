@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { routes } from "@/libs/routes";
+import { planPath, routes } from "@/libs/routes";
 import { Check } from "lucide-react";
 import { buttonStyles } from "@/components/ui/button";
 import { pricingTiers } from "@/libs/marketing/content";
@@ -52,6 +52,15 @@ export function PricingCards() {
             })}
           >
             {tier.cta}
+          </Link>
+          <Link
+            href={planPath(tier.slug)}
+            className={cn(
+              "mt-3 inline-flex min-h-11 items-center justify-center text-sm font-semibold underline-offset-4 hover:underline",
+              tier.highlighted ? "text-paper" : "text-brand-600",
+            )}
+          >
+            {tier.name} plan details
           </Link>
         </div>
       ))}

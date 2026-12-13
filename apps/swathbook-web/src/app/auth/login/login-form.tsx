@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Suspense, useActionState } from "react";
+import { Turnstile } from "@/components/security/turnstile";
 import { Field, FormMessage, Input } from "@/components/ui/field";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { routes } from "@/libs/routes";
@@ -54,6 +55,8 @@ export function LoginForm() {
       <Suspense>
         <HiddenParamInput name="next" />
       </Suspense>
+
+      <Turnstile resetKey={state} />
 
       <SubmitButton size="lg" className="w-full" pendingLabel="Logging in…">
         Log in

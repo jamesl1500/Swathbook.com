@@ -13,6 +13,9 @@ const MARKETING = [
     "/features",
     "/industries",
     "/pricing",
+    "/pricing/solo",
+    "/pricing/crew",
+    "/pricing/fleet",
     "/about",
     "/contact",
     "/privacy",
@@ -116,6 +119,22 @@ test.describe("search: marketing pages", () => {
     });
 });
 
+test.describe("search: plan pages", () => {
+    test("priced plans carry Product data that matches the page; Fleet carries none", async ({ page }) => {
+        for (const [path, price] of [["/pricing/solo", "29"], ["/pricing/crew", "79"], ["/pricing/fleet", null]] as const) {
+            await page.goto(path);
+            const items = (await readSeo(page)).jsonLd.flatMap((block) => [JSON.parse(block!)].flat());
+            const product = items.find((item) => item["@type"] === "Product");
+            if (!price) {
+                expect(product, path).toBeUndefined();
+                continue;
+            }
+            expect(product?.offers, path).toMatchObject({ price, priceCurrency: "USD" });
+            await expect(page.getByTestId("plan-price")).toContainText(`$${price}`);
+        }
+    });
+});
+
 test.describe("search: booking pages", () => {
     // The sitemap is cached for hours (cacheLife), so a business created here
     // won't be listed yet; the crawl-rules tests check the sitemap's shape.
@@ -153,7 +172,7 @@ test.describe("search: crawl rules", () => {
         // Booking pages (when there are any) are listed under /l/ on the production host.
         const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
         // Trade directories are listed under /businesses/<trade> once they have businesses.
-        for (const loc of locs) expect(loc).toMatch(new RegExp(`^${SITE.replace(/\./g, "\\.")}(/[a-z-]*|/l/[a-z0-9-]+|/(businesses|for|guides|tools)/[a-z0-9-]+)?$`));
+        for (const loc of locs) expect(loc).toMatch(new RegExp(`^${SITE.replace(/\./g, "\\.")}(/[a-z-]*|/l/[a-z0-9-]+|/(businesses|for|guides|pricing|tools)/[a-z0-9-]+)?$`));
     });
 
     test("private pages are kept out of search two ways", async ({ request }) => {

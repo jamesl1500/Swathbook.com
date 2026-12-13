@@ -8,7 +8,7 @@
  * booking page. So scripts allow 'unsafe-inline' (Next's own inline page
  * data needs it without nonces) but no eval in production, and every other
  * directive is an allow list: scripts, frames and connections only reach
- * this site, Supabase, Stripe and the Google tag (images also from Unsplash's CDN), forms only post here, and nothing can
+ * this site, Supabase, Stripe, Turnstile and the Google tag (images also from Unsplash's CDN), forms only post here, and nothing can
  * frame the site. That still blocks the usual XSS payloads that load a script
  * from elsewhere or send data off-site.
  *
@@ -35,6 +35,9 @@ const WEATHER_ICONS = "https://maps.gstatic.com";
 /** Marketing photos, resized by Unsplash's CDN (src/libs/marketing/photos.ts). */
 const UNSPLASH_IMAGES = "https://images.unsplash.com";
 
+/** Cloudflare Turnstile: its script, and the frame the challenge runs in. */
+const TURNSTILE = "https://challenges.cloudflare.com";
+
 /** The Google tag on marketing pages (https://developers.google.com/tag-platform/security/guides/csp). */
 const GOOGLE_TAG = {
     script: ["https://*.googletagmanager.com"],
@@ -50,13 +53,13 @@ export function buildContentSecurityPolicy({ supabaseUrl, dev = false }: { supab
     const directives: Record<string, string[]> = {
         "default-src": ["'self'"],
         // React needs eval in development only, for its error overlays.
-        "script-src": ["'self'", "'unsafe-inline'", ...(dev ? ["'unsafe-eval'"] : []), ...STRIPE.script, ...GOOGLE_TAG.script],
+        "script-src": ["'self'", "'unsafe-inline'", ...(dev ? ["'unsafe-eval'"] : []), ...STRIPE.script, ...GOOGLE_TAG.script, TURNSTILE],
         // Inline style attributes (brand colors) and next/font's styles.
         "style-src": ["'self'", "'unsafe-inline'"],
         "img-src": ["'self'", "data:", "blob:", ...(supabase ? [supabase.http] : []), WEATHER_ICONS, UNSPLASH_IMAGES, ...STRIPE.img, ...GOOGLE_TAG.img],
         "font-src": ["'self'", "data:"],
         "connect-src": ["'self'", ...(supabase ? [supabase.http, supabase.ws] : []), ...STRIPE.connect, ...GOOGLE_TAG.connect],
-        "frame-src": STRIPE.frame,
+        "frame-src": [...STRIPE.frame, TURNSTILE],
         "worker-src": ["'self'", "blob:"],
         "manifest-src": ["'self'"],
         "object-src": ["'none'"],
