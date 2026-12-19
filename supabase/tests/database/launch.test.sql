@@ -38,7 +38,7 @@ select is(public.get_booking_page('launch-detail'), null, 'a lapsed trial pauses
 select is((select count(*)::int from public.get_available_slots('launch-detail', array['50000000-0000-0000-0000-000000000001']::uuid[])), 0, 'and offers no times');
 select throws_ok($$
     select * from public.create_booking('10000000-0000-0000-0000-000000000001', array['50000000-0000-0000-0000-000000000001']::uuid[],
-        date_trunc('hour', now()) + interval '2 days', '{"full_name":"Late","email":"late@example.com"}', '{"line1":"1 Main"}')
+        ((now() at time zone 'America/Chicago')::date + time '10:00') at time zone 'America/Chicago' + interval '2 days', '{"full_name":"Late","email":"late@example.com"}', '{"line1":"1 Main"}')
 $$, 'P0002', 'business_not_found', 'and refuses new bookings');
 
 insert into public.subscriptions (business_id, stripe_subscription_id, stripe_customer_id, plan, status)
@@ -57,7 +57,7 @@ reset role;
 create temp table booked as
 select * from public.create_booking(
     '10000000-0000-0000-0000-000000000001', array['50000000-0000-0000-0000-000000000001']::uuid[],
-    date_trunc('hour', now()) + interval '3 days', '{"full_name":"Pat Payer","email":"pat@example.com"}', '{"line1":"9 Oak"}');
+    ((now() at time zone 'America/Chicago')::date + time '10:00') at time zone 'America/Chicago' + interval '3 days', '{"full_name":"Pat Payer","email":"pat@example.com"}', '{"line1":"9 Oak"}');
 
 select is((select status::text from booked), 'pending_payment', 'a deposit booking waits for payment');
 select ok((select hold_expires_at between now() + interval '29 minutes' and now() + interval '31 minutes' from booked), 'the slot is held for 30 minutes');
@@ -88,7 +88,7 @@ select is((select count(*)::int from public.notifications where booking_id = (se
 create temp table abandoned as
 select * from public.create_booking(
     '10000000-0000-0000-0000-000000000001', array['50000000-0000-0000-0000-000000000001']::uuid[],
-    date_trunc('hour', now()) + interval '7 days', '{"full_name":"Gone","email":"gone@example.com"}', '{"line1":"2 Elm"}');
+    ((now() at time zone 'America/Chicago')::date + time '10:00') at time zone 'America/Chicago' + interval '7 days', '{"full_name":"Gone","email":"gone@example.com"}', '{"line1":"2 Elm"}');
 update public.bookings set hold_expires_at = now() - interval '1 second' where id = (select booking_id from abandoned);
 select is(public.release_expired_holds(), 1, 'expired holds are released');
 select is((select status::text from public.bookings where id = (select booking_id from abandoned)), 'cancelled', 'the booking is cancelled');

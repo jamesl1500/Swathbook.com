@@ -26,19 +26,19 @@ values ('50000000-0000-0000-0000-000000000001', '10000000-0000-0000-0000-0000000
 -- Only the owner works (one seat), so overlapping times are truly taken.
 create temp table first as
 select * from public.create_booking('10000000-0000-0000-0000-000000000001', array['50000000-0000-0000-0000-000000000001']::uuid[],
-    date_trunc('hour', now()) + interval '3 days', '{"full_name":"Cara Customer","email":"cara@example.com","phone":"512-555-0101"}', '{"line1":"1 Elm"}');
+    ((now() at time zone 'America/Chicago')::date + time '10:00') at time zone 'America/Chicago' + interval '3 days', '{"full_name":"Cara Customer","email":"cara@example.com","phone":"512-555-0101"}', '{"line1":"1 Elm"}');
 create temp table second as
 select * from public.create_booking('10000000-0000-0000-0000-000000000001', array['50000000-0000-0000-0000-000000000001']::uuid[],
-    date_trunc('hour', now()) + interval '3 days 2 hours', '{"full_name":"Dan Driveway","email":"dan@example.com"}', '{"line1":"2 Elm"}');
+    ((now() at time zone 'America/Chicago')::date + time '10:00') at time zone 'America/Chicago' + interval '3 days 2 hours', '{"full_name":"Dan Driveway","email":"dan@example.com"}', '{"line1":"2 Elm"}');
 
 select is((select status::text from first), 'confirmed', 'auto-confirmed booking to work with');
 select is((public.customer_booking_options((select public_token from first)) ->> 'can_reschedule')::boolean, true, 'far enough out to reschedule');
 
 -- Reschedule ignores its own slot, but not other people's.
-select ok(exists (select 1 from public.get_reschedule_slots((select public_token from first), (now() + interval '3 days')::date, 2)
+select ok(exists (select 1 from public.get_reschedule_slots((select public_token from first), (now() at time zone 'America/Chicago')::date + 3, 2)
                   where slot_start = (select scheduled_start from public.bookings where id = (select booking_id from first)) + interval '30 minutes'),
           'a slot overlapping only its own current time is offered');
-select ok(not exists (select 1 from public.get_reschedule_slots((select public_token from first), (now() + interval '3 days')::date, 2)
+select ok(not exists (select 1 from public.get_reschedule_slots((select public_token from first), (now() at time zone 'America/Chicago')::date + 3, 2)
                       where slot_start = (select scheduled_start from public.bookings where id = (select booking_id from second))),
           'another customer''s time is not offered');
 select throws_ok(format('select public.customer_reschedule_booking(%L, %L)', (select public_token from first),
@@ -114,7 +114,7 @@ select is((select count(*)::int from public.booking_list('10000000-0000-0000-000
 update public.businesses set auto_confirm = false where id = '10000000-0000-0000-0000-000000000001';
 create temp table third as
 select * from public.create_booking('10000000-0000-0000-0000-000000000001', array['50000000-0000-0000-0000-000000000001']::uuid[],
-    date_trunc('hour', now()) + interval '6 days', '{"full_name":"Eve Early","email":"eve@example.com"}', '{"line1":"3 Elm"}');
+    ((now() at time zone 'America/Chicago')::date + time '10:00') at time zone 'America/Chicago' + interval '6 days', '{"full_name":"Eve Early","email":"eve@example.com"}', '{"line1":"3 Elm"}');
 select is(public.customer_cancel_booking((select public_token from third), 'Changed my mind'), 'cancelled', 'unaccepted requests cancel immediately');
 select is((select count(*)::int from public.notifications where booking_id = (select booking_id from third) and template = 'owner.customer_cancelled'), 1,
           'and the owner is told');
