@@ -25,7 +25,7 @@ import { Tabs, type TabItem } from "@/components/app/tabs";
 import { BookingStatusBadge, Card, CardTitle } from "@/components/app/ui";
 import { BookingAnswers, sortAnswers } from "@/components/booking/booking-answers";
 import { formatAddress } from "@/libs/address";
-import { refundByDefault } from "@/libs/booking-policy";
+import { DEPOSIT_HOLD_MINUTES, refundByDefault } from "@/libs/booking-policy";
 import { requireBusinessContext } from "@/libs/dashboard";
 import { customerBookingPath, customerPath, routes } from "@/libs/routes";
 import { getSiteUrl } from "@/libs/site-url";
@@ -67,7 +67,7 @@ async function BookingDetail({ params }: { params: PageProps<"/dashboard/schedul
          booking_items(id, name, quantity, unit_price_cents, line_total_cents, duration_minutes, sort_order),
          booking_answers(service_name, prompt, answer, sort_order),
          payments(id, kind, status, amount_cents, amount_refunded_cents, succeeded_at, created_at, card_brand, card_last4),
-         booking_events(id, event_type, from_status, to_status, created_at, data),
+         booking_events(id, event_type, from_status, to_status, created_at, data, actor_id),
          booking_attachments(id, storage_path, phase, uploaded_by, created_at)`,
       )
       .eq("id", bookingId)
@@ -498,7 +498,7 @@ async function BookingDetail({ params }: { params: PageProps<"/dashboard/schedul
       {booking.status === "cancelled" && booking.cancellation_reason ? (
         <p className="mb-6 rounded-2xl border border-line bg-paper-deep/60 px-4 py-3 text-sm" data-testid="cancel-reason">
           <strong>Cancelled:</strong>{" "}
-          {booking.cancellation_reason === "Payment hold expired" ? "the deposit wasn't paid within 30 minutes, so the time was released." : booking.cancellation_reason}
+          {booking.cancellation_reason === "Payment hold expired" ? `the deposit wasn't paid within ${DEPOSIT_HOLD_MINUTES} minutes, so the time was released.` : booking.cancellation_reason}
         </p>
       ) : null}
 

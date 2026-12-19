@@ -12,6 +12,7 @@ import { Field, FormMessage, Input } from "@/components/ui/field";
 import type { PublicService } from "@/libs/booking-page";
 import { formatSqft, MAX_AREA_SQFT, MIN_AREA_SQFT, totalAreaSqft, type LatLng, type MapZoom, type Polygon } from "@/libs/measure/geo";
 import { isMeasured, quoteBooking } from "@/libs/pricing";
+import { DEPOSIT_HOLD_MINUTES } from "@/libs/booking-policy";
 import { customerBookingPath } from "@/libs/routes";
 import { answerErrors, answersToSend, questionsFor } from "@/libs/service-questions";
 import type { PaymentSession } from "@/libs/stripe/payments";
@@ -90,6 +91,8 @@ export function BookingFlow({
   const [weekStart, setWeekStart] = useState(startDate);
   const [slots, setSlots] = useState<Slot[] | null>(null);
   const [slotError, setSlotError] = useState<string | null>(null);
+  /** Why the customer is back on the time step: someone else took the time they picked. */
+  const [slotLost, setSlotLost] = useState<string | null>(null);
   const [day, setDay] = useState<string | null>(null);
   const [slot, setSlot] = useState<Slot | null>(null);
   const [customer, setCustomer] = useState({ fullName: "", email: "", phone: "" });
@@ -230,10 +233,11 @@ export function BookingFlow({
       });
       if (!result.ok) {
         setTurnstileAttempt((attempt) => attempt + 1);
-        setSubmitError(result.error);
         setFieldErrors(result.fieldErrors ?? {});
+        // Each problem shows on the step that fixes it.
         if (result.code === "slot_unavailable") {
           setSlot(null);
+          setSlotLost(result.error);
           go("time");
         } else if (result.code === "invalid_measurement") {
           setWhereError(result.error);
@@ -241,6 +245,8 @@ export function BookingFlow({
         } else if (result.code === "outside_service_area") {
           setWhereError(result.error);
           go("where");
+        } else {
+          setSubmitError(result.error);
         }
         return;
       }
@@ -497,6 +503,11 @@ export function BookingFlow({
             Pick a time
           </h2>
           <p className="mt-1 text-ink-soft">Times are in the business&apos;s local time zone.</p>
+          {slotLost ? (
+            <div className="mt-4">
+              <FormMessage>{slotLost}</FormMessage>
+            </div>
+          ) : null}
 
           {neighborDays.length ? (
             <p className="mt-4 flex gap-2.5 rounded-[1.25rem] border border-brand-200 bg-brand-50 px-4 py-3 text-sm text-brand-700" data-testid="neighbor-banner">
@@ -571,7 +582,10 @@ export function BookingFlow({
                     <button
                       key={item.start}
                       type="button"
-                      onClick={() => setSlot(item)}
+                      onClick={() => {
+                        setSlot(item);
+                        setSlotLost(null);
+                      }}
                       aria-pressed={isChosen}
                       className={cn(
                         "rounded-xl border px-3 py-2.5 text-sm font-semibold transition-colors",
@@ -728,7 +742,7 @@ export function BookingFlow({
             Pay your deposit
           </h2>
           <p className="mt-1 text-ink-soft">
-            We&apos;re holding your time for 15 minutes. Your booking is confirmed as soon as the deposit goes through.
+            We&apos;re holding your time for {DEPOSIT_HOLD_MINUTES} minutes. Your booking is confirmed as soon as the deposit goes through.
           </p>
           <div className="mt-6 rounded-[1.25rem] border border-line bg-card p-5 sm:p-6">
             <PaymentForm

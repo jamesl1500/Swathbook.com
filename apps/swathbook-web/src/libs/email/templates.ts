@@ -10,6 +10,7 @@
  */
 
 import { siteConfig } from "@/libs/globals/site";
+import { DEPOSIT_HOLD_MINUTES } from "@/libs/booking-policy";
 import { businessPagePath } from "@/libs/routes";
 import { formatDateLong, formatTime, toDateKey } from "@/libs/time";
 import { formatCents } from "@/libs/utils";
@@ -183,7 +184,7 @@ export const bookingTemplates: Record<string, Template> = {
             preheader: "The deposit wasn't paid in time, so the slot was released. You can pick a new one.",
             heading: "That time was released",
             paragraphs: [
-                `Hi ${context.customer.name}, we held ${when(context)} for 30 minutes but the deposit wasn't paid, so the time was released.`,
+                `Hi ${context.customer.name}, we held ${when(context)} for ${DEPOSIT_HOLD_MINUTES} minutes but the deposit wasn't paid, so the time was released.`,
                 "No payment was taken. You can pick a new time whenever you're ready.",
             ],
             button: { label: "Pick a new time", url: businessPageUrl(context) },

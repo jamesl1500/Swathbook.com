@@ -4,6 +4,7 @@ import { Logo } from "@/components/brand/logo";
 import { buttonStyles } from "@/components/ui/button";
 import { MobileNav } from "./mobile-nav";
 import { navLinks } from "./nav-links";
+import { SignupLink } from "./signup-link";
 
 export function SiteHeader() {
   return (
@@ -34,9 +35,9 @@ export function SiteHeader() {
           <Link href={routes.login} className={buttonStyles({ variant: "ghost", size: "sm" })}>
             Log in
           </Link>
-          <Link href={routes.signup} className={buttonStyles({ variant: "primary", size: "sm" })}>
-            Get your link
-          </Link>
+          <SignupLink placement="header" className={buttonStyles({ variant: "accent", size: "sm" })}>
+            Start free trial
+          </SignupLink>
         </div>
 
         <MobileNav />

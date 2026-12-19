@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { planPath, routes } from "@/libs/routes";
+import { SignupLink } from "./signup-link";
 import { Check } from "lucide-react";
 import { buttonStyles } from "@/components/ui/button";
 import { pricingTiers } from "@/libs/marketing/content";
@@ -44,15 +45,15 @@ export function PricingCards() {
               </li>
             ))}
           </ul>
-          <Link
-            href={tier.cta === "Contact sales" ? routes.contact : routes.signup}
-            className={buttonStyles({
-              variant: tier.highlighted ? "accent" : "secondary",
-              className: "mt-8 w-full",
-            })}
-          >
-            {tier.cta}
-          </Link>
+          {tier.cta === "Contact sales" ? (
+            <Link href={routes.contact} className={buttonStyles({ variant: tier.highlighted ? "accent" : "secondary", className: "mt-8 w-full" })}>
+              {tier.cta}
+            </Link>
+          ) : (
+            <SignupLink placement="plan" className={buttonStyles({ variant: tier.highlighted ? "accent" : "secondary", className: "mt-8 w-full" })}>
+              {tier.cta}
+            </SignupLink>
+          )}
           <Link
             href={planPath(tier.slug)}
             className={cn(

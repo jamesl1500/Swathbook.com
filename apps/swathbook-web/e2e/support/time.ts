@@ -16,3 +16,14 @@ export function tomorrowAt(hour: number) {
     }
     throw new Error("couldn't resolve Chicago time");
 }
+
+/** Today (Chicago) at `hour`:00 local time, as a UTC Date. May already be in the past. */
+export function todayAt(hour: number) {
+    const date = chicagoDateKey(new Date());
+    for (const offset of [5, 6]) {
+        const at = new Date(Date.parse(`${date}T00:00:00.000Z`) + (hour + offset) * 3_600_000);
+        const local = Number(new Intl.DateTimeFormat("en-US", { timeZone: zone, hour: "numeric", hourCycle: "h23" }).format(at));
+        if (local === hour) return { date, at };
+    }
+    throw new Error("couldn't resolve Chicago time");
+}

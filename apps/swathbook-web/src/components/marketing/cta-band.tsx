@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { routes } from "@/libs/routes";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { BrandPin } from "@/components/brand/logo";
 import { ClaimLinkForm } from "./claim-link-form";
 import { Container } from "./section";
+import { TrialPoints } from "./trial-points";
 
 export function CtaBand({
   title = "Your link could be live before your coffee's cold.",
@@ -23,15 +24,8 @@ export function CtaBand({
           <div className="relative max-w-2xl">
             <h2 className="text-3xl font-bold leading-tight sm:text-5xl">{title}</h2>
             <p className="mt-4 text-lg text-paper/80">{description}</p>
-            <ClaimLinkForm tone="dark" id="cta-claim-slug" className="mt-8" trade={trade} />
-            <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-paper/85">
-              {["7-day free trial", "No credit card", "Cancel anytime"].map((item) => (
-                <li key={item} className="inline-flex items-center gap-1.5">
-                  <Check className="size-4 text-sky" aria-hidden="true" />
-                  {item}
-                </li>
-              ))}
-            </ul>
+            <ClaimLinkForm placement="cta" tone="dark" id="cta-claim-slug" className="mt-8" trade={trade} />
+            <TrialPoints tone="dark" className="mt-5 text-paper/85" />
             <Link
               href={routes.pricing}
               className="mt-6 inline-flex min-h-11 items-center gap-1.5 font-semibold text-paper underline-offset-4 hover:underline"

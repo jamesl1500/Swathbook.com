@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { Mail, Star } from "lucide-react";
-import { Logo } from "@/components/brand/logo";
 import { Card } from "@/components/app/ui";
 import {
   FEEDBACK_STATUSES,
@@ -18,6 +17,7 @@ import { noIndex } from "@/libs/seo";
 import { createAdminClient } from "@/libs/supabase/admin";
 import { formatDateTime } from "@/libs/time";
 import { cn } from "@/libs/utils";
+import { StaffHeader } from "../staff-header";
 import { TriageForm } from "./triage-form";
 import { requireStaff } from "./staff";
 
@@ -30,12 +30,7 @@ const SOURCES: FeedbackSource[] = ["web", "owner_app", "client_app"];
 export default function FeedbackInboxPage({ searchParams }: PageProps<"/admin/feedback">) {
   return (
     <div className="min-h-dvh bg-paper">
-      <header className="border-b border-line bg-card">
-        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
-          <Logo href={routes.home} />
-          <p className="label-tag text-ink-faint">Staff · Feedback inbox</p>
-        </div>
-      </header>
+      <StaffHeader current={routes.feedbackInbox} />
       <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
         <Suspense fallback={<div className="h-96 animate-pulse rounded-[1.5rem] bg-paper-deep" />}>
           <Inbox searchParams={searchParams} />

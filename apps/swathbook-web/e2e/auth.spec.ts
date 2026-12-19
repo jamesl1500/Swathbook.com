@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { createBusiness, createUser } from "./support/admin";
+import { admin, createBusiness, createUser } from "./support/admin";
 import { chooseTrade, expectOnPath, formAlert, logIn } from "./support/auth";
 import { PASSWORD, uniqueEmail, uniqueSlug } from "./support/data";
 import { countEmails, getAuthLink } from "./support/mail";
@@ -35,6 +35,30 @@ test.describe("sign up", () => {
         await chooseTrade(page, "Lawn mowing");
         await page.getByRole("button", { name: "Continue" }).click();
         await expect(page.getByLabel("Your booking link")).toHaveValue(slug);
+    });
+
+    test("a name and trade tried on the homepage are waiting in setup, and the account remembers its source", async ({ page }) => {
+        const email = uniqueEmail("preview");
+        await page.goto("/");
+        await page.getByLabel("What's your business called?").fill("Dana's Pool & Spa");
+        await page.getByLabel("What do you do?").selectOption("pool-service");
+        await page.getByRole("button", { name: "Make it mine" }).click();
+
+        await expectOnPath(page, "/auth/signup");
+        await page.getByLabel("Your name").fill("Dana Field");
+        await page.getByLabel("Email").fill(email);
+        await page.getByLabel("Password", { exact: true }).fill(PASSWORD);
+        await page.getByRole("button", { name: "Create account" }).click();
+        await expectOnPath(page, "/auth/verify_email");
+        await page.goto(await getAuthLink(email, /Confirm your Swathbook account/));
+
+        await expectOnPath(page, "/onboarding");
+        await expect(page.getByLabel("Business name")).toHaveValue("Dana's Pool & Spa");
+        await page.getByRole("button", { name: "Continue" }).click();
+        await expect(page.getByLabel("Your booking link")).toHaveValue("danas-pool-and-spa");
+
+        const { data } = await admin.auth.admin.generateLink({ type: "magiclink", email });
+        expect(data.user?.user_metadata.signup_source).toBe("home:preview");
     });
 
     test("shows validation errors from the server", async ({ page }) => {

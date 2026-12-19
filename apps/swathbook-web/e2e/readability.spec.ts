@@ -68,7 +68,7 @@ async function audit(page: Page, path: string, { ready }: { ready?: (page: Page)
 }
 
 test.describe("public pages", () => {
-  for (const path of ["/", "/features", "/industries", "/pricing", "/pricing/solo", "/pricing/crew", "/pricing/fleet", "/about", "/contact", "/privacy", "/terms", "/for/lawn-care", "/guides", "/guides/plan-a-service-route", "/tools/no-show-calculator", "/auth/login", "/auth/signup", "/auth/forgot_password"]) {
+  for (const path of ["/", "/features", "/features/online-booking", "/features/rain-days", "/industries", "/pricing", "/pricing/solo", "/pricing/crew", "/pricing/fleet", "/about", "/contact", "/privacy", "/terms", "/for/lawn-care", "/guides", "/guides/plan-a-service-route", "/tools/no-show-calculator", "/auth/login", "/auth/signup", "/auth/forgot_password"]) {
     test(`${path} is readable`, async ({ page }) => {
       await audit(page, path);
     });

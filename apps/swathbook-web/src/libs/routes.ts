@@ -61,6 +61,8 @@ export const routes = {
 
 /** The landing page for owners in one trade, e.g. /for/lawn-care. */
 export const tradeLandingPath = (trade: string) => `/for/${trade}`;
+/** One feature's page, e.g. /features/route-planning. */
+export const featurePath = (slug: string) => `${routes.features}/${slug}`;
 /** One plan's pricing page, e.g. /pricing/solo. */
 export const planPath = (slug: string) => `${routes.pricing}/${slug}`;
 /** One guide, e.g. /guides/plan-a-service-route. */

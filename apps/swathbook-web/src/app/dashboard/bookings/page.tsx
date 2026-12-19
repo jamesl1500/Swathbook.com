@@ -55,6 +55,17 @@ export default function BookingsPage({ searchParams }: PageProps<"/dashboard/boo
   );
 }
 
+/** booking_counts() covers the whole business; crew only see their own jobs, so count those. */
+async function crewCounts(supabase: Awaited<ReturnType<typeof createClient>>, businessId: string, memberId: string, now: Date) {
+  const mine = () =>
+    supabase.from("bookings").select("id", { count: "exact", head: true }).eq("business_id", businessId).eq("assigned_member_id", memberId);
+  const [upcoming, deposit] = await Promise.all([
+    mine().in("status", ACTIVE).gte("scheduled_start", now.toISOString()),
+    mine().eq("status", "pending_payment"),
+  ]);
+  return { data: { upcoming: upcoming.count ?? 0, awaiting_deposit: deposit.count ?? 0 } };
+}
+
 async function Bookings({ searchParams }: { searchParams: PageProps<"/dashboard/bookings">["searchParams"] }) {
   const { business, canManage, memberId } = await requireBusinessContext(routes.bookings);
   const query = await searchParams;
@@ -100,7 +111,7 @@ async function Bookings({ searchParams }: { searchParams: PageProps<"/dashboard/
       p_limit: PAGE_SIZE,
       p_offset: (page - 1) * PAGE_SIZE,
     }),
-    supabase.rpc("booking_counts", { p_business_id: business.id }),
+    canManage ? supabase.rpc("booking_counts", { p_business_id: business.id }) : crewCounts(supabase, business.id, memberId, now),
     loadTeam(business.id),
   ]);
   const total = Number(rows?.[0]?.total_count ?? 0);

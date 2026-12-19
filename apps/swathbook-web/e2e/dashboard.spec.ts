@@ -208,7 +208,7 @@ test.describe("schedule", () => {
         await page.getByRole("button", { name: "Start job" }).click();
         await expect(page.getByText("In progress").first()).toBeVisible();
         await page.getByRole("button", { name: "Mark complete" }).click();
-        await expect(page.getByText("Completed").first()).toBeVisible();
+        await expect(page.getByText("Completed", { exact: true }).first()).toBeVisible();
         await expect(page.getByRole("button", { name: "Start job" })).toHaveCount(0);
 
         await page.goto(`/dashboard/schedule?week=${date}`);

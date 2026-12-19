@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { getPostAuthPath } from "@/libs/auth";
 import { findTrade } from "@/libs/marketing/content";
+import { SIGNUP_SOURCE_PARAM, readSignupSource } from "@/libs/marketing/signup-source";
 import { routes, safeNextPath } from "@/libs/routes";
 import { getSiteUrl } from "@/libs/site-url";
 import { createClient } from "@/libs/supabase/server";
@@ -79,13 +80,15 @@ export async function signUp(_prev: AuthFormState, formData: FormData): Promise<
     const trade = findTrade(text(formData, "trade"))?.id ?? null;
     // e.g. a team invite: after confirming, land back on it instead of onboarding.
     const next = safeNextPath(text(formData, "next")) ?? routes.onboarding;
+    const businessName = text(formData, "business").trim().slice(0, 80);
+    const source = readSignupSource(text(formData, SIGNUP_SOURCE_PARAM), next);
     const supabase = await createClient();
     const { data, error } = await supabase.auth.signUp({
         email,
         password,
         options: {
             emailRedirectTo: `${await getSiteUrl()}${routes.authConfirm}?next=${encodeURIComponent(next)}`,
-            data: { full_name: fullName, desired_slug: slug || null, desired_trade: trade },
+            data: { full_name: fullName, desired_slug: slug || null, desired_trade: trade, desired_business_name: businessName || null, signup_source: source },
         },
     });
 

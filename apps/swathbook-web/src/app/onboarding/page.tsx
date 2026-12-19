@@ -44,8 +44,8 @@ async function OnboardingGate({ searchParams }: { searchParams: PageProps<"/onbo
       <OnboardingWizard
       defaults={{
         firstName: user.fullName.split(" ")[0] ?? "",
-        businessName: draft?.name ?? "",
-        // The link claimed at signup only applies to someone's first business.
+        businessName: draft?.name ?? (hasLiveBusiness ? "" : user.desiredBusinessName),
+        // What they told us before signing up only applies to someone's first business.
         slug: draft?.slug ?? (hasLiveBusiness ? "" : user.desiredSlug),
         trade: draft?.trade ?? (hasLiveBusiness ? "" : user.desiredTrade),
         isAdditionalBusiness: hasLiveBusiness,

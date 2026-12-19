@@ -10,6 +10,7 @@ import { TradeMosaicAside } from "@/components/marketing/hero-asides";
 import { Container, PageHero, SectionHeading } from "@/components/marketing/section";
 import { trades } from "@/libs/marketing/content";
 import { formatPrice } from "@/libs/utils";
+import { SignupLink } from "@/components/marketing/signup-link";
 
 export const metadata: Metadata = pageMetadata({
   title: "Booking Software for Every Field Service Trade",
@@ -103,10 +104,10 @@ export default function IndustriesPage() {
                   can build your own menu from scratch.
                 </p>
               </div>
-              <Link href={routes.signup} className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-brand-600 hover:text-brand-700">
+              <SignupLink placement="link" className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-brand-600 hover:text-brand-700">
                 Start with a blank menu
                 <ArrowRight className="size-4" aria-hidden="true" />
-              </Link>
+              </SignupLink>
             </article>
           </div>
         </Container>

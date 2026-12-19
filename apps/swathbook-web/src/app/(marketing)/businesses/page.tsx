@@ -11,6 +11,7 @@ import { listDirectoryTrades, parseDirectoryQuery, searchDirectory } from "@/lib
 import { directoryFaqs, directoryTrades, findDirectoryTrade } from "@/libs/marketing/directory";
 import { routes, tradeDirectoryPath } from "@/libs/routes";
 import { breadcrumbJsonLd, pageMetadata } from "@/libs/seo";
+import { SignupLink } from "@/components/marketing/signup-link";
 
 const TITLE = "Find local pros you can book online";
 const DESCRIPTION =
@@ -83,9 +84,9 @@ export default function BusinessesPage({ searchParams }: PageProps<"/businesses"
             <h2 className="text-xl font-extrabold">Run a business that comes to customers?</h2>
             <p className="mt-1 text-ink-soft">Get a booking page, take deposits and show up here. Try it free for 7 days.</p>
           </div>
-          <Link href={routes.signup} className={buttonStyles({ variant: "primary" })}>
+          <SignupLink placement="cta" className={buttonStyles({ variant: "primary" })}>
             Start your free trial
-          </Link>
+          </SignupLink>
         </div>
       </section>
     </>

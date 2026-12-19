@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { BadgeCheck, Mail } from "lucide-react";
-import { Logo } from "@/components/brand/logo";
 import { Card } from "@/components/app/ui";
 import { INVESTOR_STATUSES, INVESTOR_STATUS_LABELS, checkSizeLabel, investorTypeLabel, type InvestorStatus } from "@/libs/investors";
 import { routes } from "@/libs/routes";
@@ -10,6 +9,7 @@ import { noIndex } from "@/libs/seo";
 import { createAdminClient } from "@/libs/supabase/admin";
 import { formatDateTime } from "@/libs/time";
 import { cn } from "@/libs/utils";
+import { StaffHeader } from "../staff-header";
 import { requireStaff } from "../feedback/staff";
 import { FollowUpForm } from "./follow-up-form";
 
@@ -20,12 +20,7 @@ const OPEN: InvestorStatus[] = ["new", "contacted", "meeting"];
 export default function InvestorInboxPage({ searchParams }: PageProps<"/admin/investors">) {
   return (
     <div className="min-h-dvh bg-paper">
-      <header className="border-b border-line bg-card">
-        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
-          <Logo href={routes.home} />
-          <p className="label-tag text-ink-faint">Staff · Investor interest</p>
-        </div>
-      </header>
+      <StaffHeader current={routes.investorInbox} />
       <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
         <Suspense fallback={<div className="h-96 animate-pulse rounded-[1.5rem] bg-paper-deep" />}>
           <Inbox searchParams={searchParams} />

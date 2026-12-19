@@ -35,7 +35,8 @@ export async function generateMetadata({ params, searchParams }: PageProps<"/bus
   // An empty page is thin content: crawlable, but not indexed until a business joins.
   // Searches within the trade are never indexed.
   if (query.q || (!failed && total === 0)) return { ...base, robots: { index: false, follow: true } };
-  if (query.page > 1) return { ...base, title: `${tradeTitle(trade)} (page ${query.page})`, alternates: { canonical: `${path}?page=${query.page}` } };
+  // Later pages stand on their own: the canonical and share tags both name the page itself.
+  if (query.page > 1) return pageMetadata({ title: `${tradeTitle(trade)} (page ${query.page})`, description, path: `${path}?page=${query.page}` });
   return base;
 }
 

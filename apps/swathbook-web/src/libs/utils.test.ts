@@ -6,7 +6,8 @@ describe("slugify", () => {
         ["Green Acres Lawn Co.", "green-acres-lawn-co"],
         ["Leaf & Lawn", "leaf-and-lawn"],
         ["  Café Détail  ", "cafe-detail"],
-        ["Bob's #1 Plumbing!!", "bob-s-1-plumbing"],
+        ["Bob's #1 Plumbing!!", "bobs-1-plumbing"],
+        ["Joe’s Lawn Care", "joes-lawn-care"],
         ["---", ""],
     ])("%s -> %s", (input, expected) => {
         expect(slugify(input)).toBe(expected);

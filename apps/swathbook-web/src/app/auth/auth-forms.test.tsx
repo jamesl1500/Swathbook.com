@@ -97,7 +97,7 @@ describe("SignupForm", () => {
 
         await waitFor(() => expect(signUp).toHaveBeenCalledTimes(1));
         expect(submitted(signUp)).toEqual({
-            slug: "green-acres",
+            slug: "green-acres", business: "Green Acres",
             fullName: "Dana Field",
             email: "dana@example.com",
             password: "long-enough",

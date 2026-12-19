@@ -14,7 +14,7 @@ import { findGuide } from "@/libs/marketing/guides";
 import { pricingTiers } from "@/libs/marketing/content";
 import { findDirectoryTrade } from "@/libs/marketing/directory";
 import { findTradePage, tradePages } from "@/libs/marketing/trade-pages";
-import { guidePath, routes, tradeDirectoryPath, tradeLandingPath } from "@/libs/routes";
+import { featurePath, guidePath, routes, tradeDirectoryPath, tradeLandingPath } from "@/libs/routes";
 import { faqJsonLd, pageMetadata } from "@/libs/seo";
 import { formatCents, formatDuration } from "@/libs/utils";
 
@@ -78,7 +78,7 @@ export default async function TradeLandingPage({ params }: PageProps<"/for/[trad
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink-soft sm:text-xl">{page.intro}</p>
             <ClaimLinkForm className="mt-8" trade={page.id} />
             <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink-soft">
-              {["7-day free trial", `Starts with a ${page.trade.name.toLowerCase()} menu`, "No contracts"].map((item) => (
+              {["Free for 7 days, no credit card", `Starts with a ${page.trade.name.toLowerCase()} menu`, "No contracts"].map((item) => (
                 <li key={item} className="inline-flex items-center gap-1.5">
                   <Check className="size-4 text-brand-500" aria-hidden="true" />
                   {item}
@@ -130,7 +130,7 @@ export default async function TradeLandingPage({ params }: PageProps<"/for/[trad
                 <p className="mt-1.5 flex-1 leading-relaxed text-ink-soft">{item.body}</p>
                 {item.feature ? (
                   <Link
-                    href={`${routes.features}#${item.feature}`}
+                    href={featurePath(item.feature)}
                     className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-700"
                   >
                     How {item.title.toLowerCase()} works
