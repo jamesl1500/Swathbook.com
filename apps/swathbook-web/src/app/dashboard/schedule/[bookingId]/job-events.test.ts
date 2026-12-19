@@ -15,6 +15,10 @@ describe("describeJobEvent", () => {
             title: "Deposit paid",
             detail: "Booking confirmed",
         });
+        // The same change made by a person is the team skipping the deposit.
+        expect(describeJobEvent(event({ event_type: "status_changed", from_status: "pending_payment", to_status: "confirmed", actor_id: "u1" }), options).title).toBe(
+            "Confirmed without the deposit",
+        );
         expect(describeJobEvent(event({ event_type: "status_changed", from_status: "confirmed", to_status: "cancelled", data: { reason: "Rain" } }), options)).toEqual({
             title: "Cancelled",
             detail: "Rain",

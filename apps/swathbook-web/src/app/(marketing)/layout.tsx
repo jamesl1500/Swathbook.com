@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { GoogleTag } from "@/components/marketing/google-tag";
 import { SiteFooter } from "@/components/marketing/site-footer";
 import { SiteHeader } from "@/components/marketing/site-header";
+import { StickyCta } from "@/components/marketing/sticky-cta";
 import { JsonLd } from "@/components/seo/json-ld";
 import { organizationJsonLd, websiteJsonLd } from "@/libs/seo";
 
@@ -20,6 +21,7 @@ export default function MarketingLayout({ children }: { children: ReactNode }) {
         {children}
       </main>
       <SiteFooter />
+      <StickyCta />
       <GoogleTag />
     </div>
   );

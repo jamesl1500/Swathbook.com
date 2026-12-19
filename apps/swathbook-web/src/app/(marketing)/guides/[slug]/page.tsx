@@ -8,10 +8,11 @@ import { Photo } from "@/components/marketing/photo";
 import { Container, Eyebrow } from "@/components/marketing/section";
 import { JsonLd } from "@/components/seo/json-ld";
 import { siteConfig } from "@/libs/globals/site";
+import { featurePages } from "@/libs/marketing/feature-pages";
 import { findGuide, guides, type Guide } from "@/libs/marketing/guides";
 import { photoUrl, photos } from "@/libs/marketing/photos";
 import { tradePages } from "@/libs/marketing/trade-pages";
-import { guidePath, routes, tradeLandingPath } from "@/libs/routes";
+import { featurePath, guidePath, routes, tradeLandingPath } from "@/libs/routes";
 import { pageMetadata } from "@/libs/seo";
 import { slugify } from "@/libs/utils";
 
@@ -53,6 +54,7 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
   const path = guidePath(guide.slug);
   const others = guides.filter((other) => other.slug !== guide.slug);
   const tradesForGuide = tradePages.filter((page) => page.guides.includes(guide.slug)).slice(0, 6);
+  const featuresForGuide = featurePages.filter((page) => page.guides.includes(guide.slug)).slice(0, 4);
 
   return (
     <>
@@ -142,7 +144,7 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
           <div className="mt-14 rounded-[2rem] bg-brand-700 p-7 text-paper sm:p-10">
             <h2 className="text-2xl font-bold sm:text-3xl">{guide.cta.title}</h2>
             <p className="mt-3 max-w-xl text-paper/85">{guide.cta.body} Try it free for 7 days.</p>
-            <ClaimLinkForm tone="dark" id="guide-claim-slug" className="mt-6" />
+            <ClaimLinkForm placement="cta" tone="dark" id="guide-claim-slug" className="mt-6" />
           </div>
         </Container>
       </article>
@@ -183,6 +185,23 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
                   </li>
                 ))}
               </ul>
+              {featuresForGuide.length ? (
+                <>
+                  <h2 className="mt-8 text-2xl font-bold">Put it to work</h2>
+                  <ul className="mt-4 flex flex-wrap gap-2">
+                    {featuresForGuide.map((page) => (
+                      <li key={page.slug}>
+                        <Link
+                          href={featurePath(page.slug)}
+                          className="inline-flex min-h-11 items-center rounded-full border border-line bg-paper px-4 text-sm font-semibold hover:border-brand-200 hover:text-brand-700"
+                        >
+                          {page.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              ) : null}
             </div>
           ) : null}
         </Container>

@@ -57,7 +57,7 @@ describe("getCurrentUser", () => {
                 claims: {
                     sub: "u1",
                     email: "dana@example.com",
-                    user_metadata: { full_name: "Dana Field", desired_slug: "green-acres", desired_trade: "lawn-care" },
+                    user_metadata: { full_name: "Dana Field", desired_slug: "green-acres", desired_trade: "lawn-care", desired_business_name: "Green Acres" },
                 },
             },
             error: null,
@@ -68,6 +68,7 @@ describe("getCurrentUser", () => {
             fullName: "Dana Field",
             desiredSlug: "green-acres",
             desiredTrade: "lawn-care",
+            desiredBusinessName: "Green Acres",
         });
     });
 
@@ -76,7 +77,7 @@ describe("getCurrentUser", () => {
             data: { claims: { sub: "u1", user_metadata: { full_name: 42 } } },
             error: null,
         });
-        expect(await getCurrentUser()).toEqual({ id: "u1", email: "", fullName: "", desiredSlug: "", desiredTrade: "" });
+        expect(await getCurrentUser()).toEqual({ id: "u1", email: "", fullName: "", desiredSlug: "", desiredTrade: "", desiredBusinessName: "" });
     });
 });
 

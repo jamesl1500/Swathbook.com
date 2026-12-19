@@ -23,6 +23,8 @@ export type CurrentUser = {
     desiredSlug: string;
     /** Trade picked on a /for/<trade> landing page before signing up, if any. */
     desiredTrade: string;
+    /** Business name typed before signing up, if any. */
+    desiredBusinessName: string;
 };
 
 export type MemberRole = "owner" | "admin" | "crew";
@@ -54,6 +56,7 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
         fullName: typeof metadata.full_name === "string" ? metadata.full_name : "",
         desiredSlug: typeof metadata.desired_slug === "string" ? metadata.desired_slug : "",
         desiredTrade: typeof metadata.desired_trade === "string" ? metadata.desired_trade : "",
+        desiredBusinessName: typeof metadata.desired_business_name === "string" ? metadata.desired_business_name : "",
     };
 }
 

@@ -114,7 +114,7 @@ update q set pets_q = (select id from public.service_questions where prompt = 'H
 create function pg_temp.book(p_answers jsonb, p_slot interval default interval '2 days 3 hours')
 returns uuid language sql as $$
     select booking_id from public.create_booking('10000000-0000-0000-0000-000000000001', array['50000000-0000-0000-0000-000000000001']::uuid[],
-        date_trunc('hour', now()) + p_slot, '{"full_name": "Cara Customer", "email": "cara@example.com"}', '{"line1": "1 Elm St"}',
+        ((now() at time zone 'America/Chicago')::date + time '10:00') at time zone 'America/Chicago' + p_slot, '{"full_name": "Cara Customer", "email": "cara@example.com"}', '{"line1": "1 Elm St"}',
         null, 'booking_page', p_answers);
 $$;
 

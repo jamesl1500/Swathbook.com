@@ -22,6 +22,8 @@ export function slugify(value: string) {
         .normalize("NFKD")
         .replace(/[̀-ͯ]/g, "")
         .toLowerCase()
+        // "Joe's" reads better as "joes" than "joe-s".
+        .replace(/['’]/g, "")
         .replace(/&/g, " and ")
         .replace(/[^a-z0-9]+/g, "-")
         .replace(/^-+|-+$/g, "")

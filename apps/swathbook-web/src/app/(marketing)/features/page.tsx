@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { pageMetadata } from "@/libs/seo";
-import { routes } from "@/libs/routes";
-import { Check } from "lucide-react";
+import { featurePath, routes } from "@/libs/routes";
+import { ArrowRight, Check } from "lucide-react";
 import { BookingCard } from "@/components/booking/booking-card";
 import { CtaBand } from "@/components/marketing/cta-band";
 import { PillarVisual } from "@/components/marketing/pillar-visual";
 import { FourToolsAside } from "@/components/marketing/hero-asides";
 import { Container, PageHero, SectionHeading } from "@/components/marketing/section";
+import { findFeaturePage, pillarFeature } from "@/libs/marketing/feature-pages";
 import { findTrade, pillars, standoutFeatures, supportingFeatures } from "@/libs/marketing/content";
 
 export const metadata: Metadata = pageMetadata({
@@ -55,6 +57,10 @@ export default function FeaturesPage() {
                       </li>
                     ))}
                   </ul>
+                  <Link href={featurePath(pillarFeature[pillar.kicker])} className="mt-6 inline-flex min-h-11 items-center gap-1.5 font-semibold text-brand-600 hover:text-brand-700">
+                    How {findFeaturePage(pillarFeature[pillar.kicker])?.name.toLowerCase()} works
+                    <ArrowRight className="size-4" aria-hidden="true" />
+                  </Link>
                 </div>
                 <div className="map-grid-light flex items-center justify-center rounded-[2rem] p-6 sm:p-10">
                   {pillar.kicker === "Your link" ? (
@@ -87,12 +93,16 @@ export default function FeaturesPage() {
             {standoutFeatures.map((feature) => {
               const Icon = feature.icon;
               return (
-                <div key={feature.id} id={feature.id} className="scroll-mt-24 rounded-[1.5rem] border border-line bg-paper p-7">
+                <div key={feature.id} id={feature.id} className="flex scroll-mt-24 flex-col items-start rounded-[1.5rem] border border-line bg-paper p-7">
                   <span className="grid size-11 place-items-center rounded-xl bg-brand-50 text-brand-600">
                     <Icon className="size-5" aria-hidden="true" />
                   </span>
                   <h3 className="mt-5 text-lg font-bold">{feature.title}</h3>
-                  <p className="mt-1.5 leading-relaxed text-ink-soft">{feature.body}</p>
+                  <p className="mb-4 mt-1.5 leading-relaxed text-ink-soft">{feature.body}</p>
+                  <Link href={featurePath(feature.id)} className="mt-auto inline-flex min-h-11 items-center gap-1.5 font-semibold text-brand-600 hover:text-brand-700">
+                    How {findFeaturePage(feature.id)?.name.toLowerCase()} works
+                    <ArrowRight className="size-4" aria-hidden="true" />
+                  </Link>
                 </div>
               );
             })}

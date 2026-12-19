@@ -312,9 +312,13 @@ describe("BookingFlow", () => {
         await user.click(screen.getByRole("button", { name: "Book it" }));
 
         expect(await screen.findByRole("heading", { name: "Pick a time" })).toBeInTheDocument();
+        // They're told why they're back here, until they pick again.
+        expect(screen.getByText("Someone just booked that time. Pick another.")).toBeInTheDocument();
         expect(await screen.findByRole("button", { name: "10:30 AM" })).toBeInTheDocument();
         expect(screen.queryByRole("button", { name: "9:00 AM" })).not.toBeInTheDocument();
         expect(screen.getByRole("button", { name: /continue/i })).toBeDisabled();
+        await user.click(screen.getByRole("button", { name: "10:30 AM" }));
+        expect(screen.queryByText("Someone just booked that time. Pick another.")).not.toBeInTheDocument();
     });
 
     it("keeps the honeypot out of the accessibility tree", async () => {

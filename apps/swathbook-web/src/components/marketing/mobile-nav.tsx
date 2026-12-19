@@ -6,6 +6,7 @@ import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { buttonStyles } from "@/components/ui/button";
 import { navLinks } from "./nav-links";
+import { SignupLink } from "./signup-link";
 
 export function MobileNav() {
   const [open, setOpen] = useState(false);
@@ -48,9 +49,9 @@ export function MobileNav() {
             <Link href={routes.login} onClick={close} className={buttonStyles({ variant: "secondary" })}>
               Log in
             </Link>
-            <Link href={routes.signup} onClick={close} className={buttonStyles({ variant: "primary" })}>
-              Get your link
-            </Link>
+            <SignupLink placement="menu" onClick={close} className={buttonStyles({ variant: "accent" })}>
+              Start free trial
+            </SignupLink>
           </div>
         </div>
       ) : null}

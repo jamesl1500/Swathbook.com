@@ -23,7 +23,7 @@ insert into public.services (id, business_id, name, price_cents, duration_minute
 values ('50000000-0000-0000-0000-000000000001', '10000000-0000-0000-0000-000000000001', 'Mow', 4500, 60);
 -- A booking she made on the website before signing up.
 select * from public.create_booking('10000000-0000-0000-0000-000000000001', array['50000000-0000-0000-0000-000000000001']::uuid[],
-    date_trunc('hour', now()) + interval '3 days', '{"full_name":"Cara Web","email":"cara@example.com"}', '{"line1":"9 Old Rd"}');
+    ((now() at time zone 'America/Chicago')::date + time '10:00') at time zone 'America/Chicago' + interval '3 days', '{"full_name":"Cara Web","email":"cara@example.com"}', '{"line1":"9 Old Rd"}');
 
 set role authenticated;
 select t.as_user('00000000-0000-0000-0000-0000000000c1');

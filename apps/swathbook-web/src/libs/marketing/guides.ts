@@ -215,6 +215,180 @@ export const guides: Guide[] = [
             body: "Your Swathbook page shows services, prices and open times, and job reports nudge every customer to leave a review.",
         },
     },
+    {
+        slug: "how-to-price-service-jobs",
+        title: "How to Price Service Jobs: A Simple Formula",
+        headline: "How to price service jobs so every stop makes money",
+        description:
+            "A simple way to price field service work: know your hourly cost, count the drive, pick flat, hourly or per-square-foot pricing, and set a minimum that pays.",
+        photo: "workVan",
+        published: "2026-12-18",
+        updated: "2026-12-18",
+        minutes: 7,
+        keyTakeaways: [
+            "Start from what an hour of your day costs, including the hours nobody pays you for.",
+            "Charge for the drive and setup, either in the price or with a minimum.",
+            "Publish prices where you can. Customers who can see a price can book without calling.",
+        ],
+        sections: [
+            {
+                heading: "Find your real hourly cost",
+                paragraphs: [
+                    "Add up a month of costs: insurance, fuel, supplies, equipment, phone, software, and the pay you need to take home. Divide by the hours you spend on paid jobs, not the hours you work. Driving, quoting and cleaning up are real hours, but no one is billed for them.",
+                    "Say your month costs $6,000 including your own pay, and you finish 100 hours of paid work. An hour on a job has to bring in $60 before you've made any profit. That's an example, so run it with your own numbers.",
+                ],
+            },
+            {
+                heading: "Price the whole stop, not just the work",
+                paragraphs: [
+                    "A 30-minute job with 25 minutes of driving and 10 minutes of setup is more than an hour of your day. If you price it as half an hour, your small jobs are quietly paid for by your big ones.",
+                ],
+                list: [
+                    "Set a minimum charge that covers a typical drive plus setup.",
+                    "Offer a better price to customers near jobs you already have, because that stop really is cheaper.",
+                    "Charge more, or say no, past the edge of your service area.",
+                ],
+            },
+            {
+                heading: "Pick the pricing style that fits the job",
+                paragraphs: [
+                    "Flat prices work when jobs are alike: a standard clean, a full groom, a driveway. Customers like them because there are no surprises, and you get rewarded for being quick.",
+                    "Per-square-foot pricing fits work that grows with area, like mowing, pressure washing and sealing. Use a rate plus a minimum. Hourly pricing is best kept for jobs you can't predict, with an estimate so the customer knows what to expect.",
+                ],
+            },
+            {
+                heading: "Check the price against the fees",
+                paragraphs: [
+                    "Card processing and software fees come out of every payment. Work out what you keep from your three most common jobs after fees and supplies. If one of them doesn't clear your hourly cost, raise it or drop it.",
+                ],
+            },
+            {
+                heading: "Raise prices without losing people",
+                paragraphs: [
+                    "Costs go up every year, so prices should too. Give regulars a few weeks of notice, say the new price plainly and skip the long apology. Use the new price for new customers right away: they never knew the old one.",
+                ],
+            },
+        ],
+        cta: {
+            title: "Put your prices on a page that books",
+            body: "Swathbook shows what you keep from each service after fees, and lets customers book at your price.",
+        },
+    },
+    {
+        slug: "service-cancellation-policy-template",
+        title: "Cancellation Policy Template for Service Pros",
+        headline: "A cancellation policy template for service businesses",
+        description:
+            "Copy a short cancellation policy for your service business, with versions for deposits, recurring visits and weather, plus tips on enforcing it kindly.",
+        photo: "businessOwnerPhone",
+        published: "2026-12-18",
+        updated: "2026-12-18",
+        minutes: 5,
+        keyTakeaways: [
+            "One or two plain sentences beat a page of terms nobody reads.",
+            "Say how much notice you need and what happens to the deposit.",
+            "Show it before the customer pays, not after they cancel.",
+        ],
+        sections: [
+            {
+                heading: "The short version you can copy",
+                paragraphs: [
+                    "\"Need to change your appointment? Let us know at least 24 hours ahead and we'll move it or refund your deposit. With less notice, the deposit covers the time we held for you.\"",
+                    "That's enough for most businesses. It gives the notice period, the good outcome and the other one. Change 24 hours to whatever it really takes you to refill a slot.",
+                ],
+            },
+            {
+                heading: "Versions for other situations",
+                paragraphs: ["Add only the lines that apply to you:"],
+                list: [
+                    "Big jobs: \"We order materials when you book, so deposits on installs aren't refundable once they're ordered.\"",
+                    "Recurring visits: \"Skip a visit any time with 48 hours' notice.\"",
+                    "Nobody home: \"If we arrive and can't get in, the visit counts as a late cancellation.\"",
+                    "Weather: \"If we have to move you because of the weather, there's never a charge.\"",
+                ],
+            },
+            {
+                heading: "Choose your notice period",
+                paragraphs: [
+                    "Think about how quickly you could fill the gap. If you have a waiting list, 24 hours may be plenty. If you block out a whole day for one customer, two or three days is fair. A longer period than you need only annoys good customers.",
+                ],
+            },
+            {
+                heading: "Put it where people decide",
+                paragraphs: [
+                    "The policy belongs beside the deposit on your booking page and again in the confirmation. A customer who saw it before paying rarely argues about it later, and it helps you if they dispute the charge with their bank.",
+                ],
+            },
+            {
+                heading: "Enforce it like a person",
+                paragraphs: [
+                    "Waive it the first time a good customer has a real emergency, and tell them you're doing it. Keep to it when someone makes a habit of cancelling. Rules for deposits and refunds vary from place to place, so check what applies where you work before you lean on a strict policy.",
+                ],
+            },
+        ],
+        cta: {
+            title: "Let your booking page keep the policy",
+            body: "Set your notice period and deposit rule once, and Swathbook applies it to every booking.",
+        },
+    },
+    {
+        slug: "rainy-day-schedule-plan",
+        title: "Rain Day Plan for Outdoor Service Businesses",
+        headline: "How to handle rain days without losing the week",
+        description:
+            "A rain plan for lawn care, pressure washing and other outdoor crews: when to call it, how to move jobs, what to text customers and how to protect income.",
+        photo: "landscaping",
+        published: "2026-12-18",
+        updated: "2026-12-18",
+        minutes: 6,
+        keyTakeaways: [
+            "Decide ahead of time what chance of rain makes you move a day, and who makes the call.",
+            "Keep some open time each week so a lost day has somewhere to go.",
+            "Tell customers early, with the new time already in the message.",
+        ],
+        sections: [
+            {
+                heading: "Set a rule before the clouds show up",
+                paragraphs: [
+                    "Arguing with the forecast at 6 a.m. wastes the morning. Pick a threshold, such as a 60% chance of rain during work hours, and a time you'll decide by, such as 6 p.m. the night before. Your crew knows what to expect and customers get notice.",
+                    "Lower the threshold for work that rain ruins, like staining or sealing. Raise it for work that only gets uncomfortable.",
+                ],
+            },
+            {
+                heading: "Leave room to recover",
+                paragraphs: [
+                    "If every day is full, a rained-out Tuesday pushes the whole week. Keep a half day open late in the week during your wet season. When it stays dry, fill it with one-off jobs from customers who want something soon.",
+                ],
+            },
+            {
+                heading: "Move the day as a block",
+                paragraphs: [
+                    "Try to move the whole route together instead of scattering jobs into gaps. The stops were near each other for a reason, and a block keeps that drive time low.",
+                ],
+                list: [
+                    "Move jobs with deadlines first, like a party on Saturday.",
+                    "Keep indoor jobs where they are.",
+                    "Check crew hours on the new day before you promise times.",
+                ],
+            },
+            {
+                heading: "Send one clear message",
+                paragraphs: [
+                    "\"Hi Dana, rain is likely tomorrow, so we've moved your mow to Thursday at 10 a.m. If that doesn't work, reply and we'll find another time.\" The customer has the reason, the new time and a way out. Most will simply say thanks.",
+                ],
+            },
+            {
+                heading: "Use the wet hours",
+                paragraphs: [
+                    "Keep a list for rain days: sharpen blades, service the truck, send overdue invoices, ask last week's customers for a review, call back old quotes. An hour of that often pays better than a damp job done badly.",
+                ],
+            },
+        ],
+        cta: {
+            title: "Move a rained-out day in a couple of taps",
+            body: "Swathbook warns you about wet days, finds new times and emails every customer for you.",
+        },
+    },
 ];
 
 export function findGuide(slug: string) {

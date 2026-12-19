@@ -11,6 +11,15 @@ const SITE = "https://www.swathbook.com";
 const MARKETING = [
     "/",
     "/features",
+    "/features/online-booking",
+    "/features/booking-deposits",
+    "/features/card-payments",
+    "/features/route-planning",
+    "/features/satellite-quotes",
+    "/features/neighbor-pricing",
+    "/features/job-reports",
+    "/features/rain-days",
+    "/features/property-notes",
     "/industries",
     "/pricing",
     "/pricing/solo",
@@ -25,6 +34,9 @@ const MARKETING = [
     "/for/plumbing",
     "/guides",
     "/guides/stop-no-shows-with-deposits",
+    "/guides/how-to-price-service-jobs",
+    "/guides/service-cancellation-policy-template",
+    "/guides/rainy-day-schedule-plan",
     "/tools/no-show-calculator",
 ];
 const PRIVATE = ["/auth/login", "/auth/signup", "/auth/forgot_password", "/dashboard", "/onboarding"];
@@ -172,7 +184,7 @@ test.describe("search: crawl rules", () => {
         // Booking pages (when there are any) are listed under /l/ on the production host.
         const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
         // Trade directories are listed under /businesses/<trade> once they have businesses.
-        for (const loc of locs) expect(loc).toMatch(new RegExp(`^${SITE.replace(/\./g, "\\.")}(/[a-z-]*|/l/[a-z0-9-]+|/(businesses|for|guides|pricing|tools)/[a-z0-9-]+)?$`));
+        for (const loc of locs) expect(loc).toMatch(new RegExp(`^${SITE.replace(/\./g, "\\.")}(/[a-z-]*|/l/[a-z0-9-]+|/(businesses|features|for|guides|pricing|tools)/[a-z0-9-]+)?$`));
     });
 
     test("private pages are kept out of search two ways", async ({ request }) => {

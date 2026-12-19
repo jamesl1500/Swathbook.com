@@ -4,15 +4,17 @@ import { siteConfig } from "@/libs/globals/site";
 import { listDirectoryTrades } from "@/libs/business-directory";
 import { findDirectoryTrade } from "@/libs/marketing/directory";
 import { pricingTiers } from "@/libs/marketing/content";
+import { featurePages } from "@/libs/marketing/feature-pages";
 import { guides } from "@/libs/marketing/guides";
 import { tradePages as tradeLandingPages } from "@/libs/marketing/trade-pages";
-import { businessPagePath, guidePath, planPath, routes, tradeDirectoryPath, tradeLandingPath } from "@/libs/routes";
+import { businessPagePath, featurePath, guidePath, planPath, routes, tradeDirectoryPath, tradeLandingPath } from "@/libs/routes";
 import { createAdminClient, hasAdminClient } from "@/libs/supabase/admin";
 import { publicAssetUrl } from "@/libs/supabase/storage";
 
-const pages: Array<{ path: string; priority: number; changeFrequency: "weekly" | "monthly" | "yearly" }> = [
+const pages: Array<{ path: string; priority: number; changeFrequency: "weekly" | "monthly" | "yearly"; lastModified?: string }> = [
   { path: routes.home, priority: 1, changeFrequency: "weekly" },
   { path: routes.features, priority: 0.9, changeFrequency: "monthly" },
+  ...featurePages.map((page) => ({ path: featurePath(page.slug), priority: 0.8, changeFrequency: "monthly" as const })),
   { path: routes.industries, priority: 0.9, changeFrequency: "monthly" },
   { path: routes.pricing, priority: 0.9, changeFrequency: "monthly" },
   ...pricingTiers.map((tier) => ({ path: planPath(tier.slug), priority: 0.8, changeFrequency: "monthly" as const })),
@@ -20,7 +22,7 @@ const pages: Array<{ path: string; priority: number; changeFrequency: "weekly" |
   // Landing pages for owners in each trade, and the guides that feed them.
   ...tradeLandingPages.map((page) => ({ path: tradeLandingPath(page.id), priority: 0.8, changeFrequency: "monthly" as const })),
   { path: routes.guides, priority: 0.7, changeFrequency: "weekly" },
-  ...guides.map((guide) => ({ path: guidePath(guide.slug), priority: 0.6, changeFrequency: "monthly" as const })),
+  ...guides.map((guide) => ({ path: guidePath(guide.slug), priority: 0.6, changeFrequency: "monthly" as const, lastModified: guide.updated })),
   { path: routes.noShowCalculator, priority: 0.7, changeFrequency: "yearly" },
   { path: routes.about, priority: 0.6, changeFrequency: "yearly" },
   { path: routes.contact, priority: 0.5, changeFrequency: "yearly" },
@@ -94,8 +96,9 @@ async function tradePages(): Promise<MetadataRoute.Sitemap> {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const marketing = pages.map(({ path, priority, changeFrequency }) => ({
+  const marketing = pages.map(({ path, priority, changeFrequency, lastModified }) => ({
     url: `${siteConfig.url}${path === "/" ? "" : path}`,
+    ...(lastModified ? { lastModified } : {}),
     changeFrequency,
     priority,
   }));

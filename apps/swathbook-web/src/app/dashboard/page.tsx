@@ -7,6 +7,7 @@ import { BookingStatusBadge, Card, CardTitle, PageHeader, Stat } from "@/compone
 import { CopyButton } from "@/components/app/copy-button";
 import { buttonStyles } from "@/components/ui/button";
 import { getDraftBusiness, listMyBusinesses } from "@/libs/auth";
+import { loadBilling } from "@/libs/billing/load";
 import { requireBusinessContext } from "@/libs/dashboard";
 import { siteConfig } from "@/libs/globals/site";
 import { bookingPath, businessPagePath, routes } from "@/libs/routes";
@@ -34,31 +35,51 @@ type Overview = {
 };
 
 async function Overview() {
-  const { business, user, canManage } = await requireBusinessContext(routes.dashboard);
+  const { business, user, canManage, memberId } = await requireBusinessContext(routes.dashboard);
   const supabase = await createClient();
   const today = todayKey(business.timezone);
   const { start, end } = dayRangeUtc(today, addDays(today, 1), business.timezone);
 
-  const [{ data: overview }, { data: jobs }, { count: serviceCount }, { count: hoursCount }, { data: payout }, businesses, draft, siteUrl] =
+  let todaysJobs = supabase
+    .from("bookings")
+    .select("id, status, scheduled_start, scheduled_end, customers(full_name), customer_addresses(line1, city), booking_items(name)")
+    .eq("business_id", business.id)
+    .gte("scheduled_start", start.toISOString())
+    .lt("scheduled_start", end.toISOString())
+    .not("status", "in", "(cancelled,no_show)")
+    .order("scheduled_start");
+  // Crew see their own jobs here, as on Schedule and Bookings.
+  if (!canManage) todaysJobs = todaysJobs.eq("assigned_member_id", memberId);
+
+  const [{ data: overview }, { data: jobs }, { count: serviceCount }, { count: hoursCount }, { data: payout }, businesses, draft, siteUrl, billing, mine] =
     await Promise.all([
       supabase.rpc("business_overview", { p_business_id: business.id }),
-      supabase
-        .from("bookings")
-        .select("id, status, scheduled_start, scheduled_end, customers(full_name), customer_addresses(line1, city), booking_items(name)")
-        .eq("business_id", business.id)
-        .gte("scheduled_start", start.toISOString())
-        .lt("scheduled_start", end.toISOString())
-        .not("status", "in", "(cancelled,no_show)")
-        .order("scheduled_start"),
+      todaysJobs,
       supabase.from("services").select("id", { count: "exact", head: true }).eq("business_id", business.id).eq("is_active", true),
       supabase.from("business_hours").select("weekday", { count: "exact", head: true }).eq("business_id", business.id),
       supabase.from("stripe_connect_accounts").select("charges_enabled").eq("business_id", business.id).maybeSingle(),
       listMyBusinesses(user.id),
       getDraftBusiness(user.id),
       getSiteUrl(),
+      canManage ? loadBilling(supabase, business) : null,
+      canManage
+        ? null
+        : supabase
+            .from("bookings")
+            .select("id", { count: "exact", head: true })
+            .eq("business_id", business.id)
+            .eq("assigned_member_id", memberId)
+            .in("status", ["pending_payment", "requested", "confirmed", "in_progress"])
+            .gte("scheduled_start", start.toISOString())
+            .lt("scheduled_start", dayRangeUtc(today, addDays(today, 7), business.timezone).end.toISOString()),
     ]);
 
   const stats = (overview ?? {}) as Partial<Overview>;
+  // business_overview() counts the whole team's jobs; crew get their own.
+  const jobsToday = canManage ? stats.jobs_today : jobs?.filter((job) => ["confirmed", "in_progress", "completed"].includes(job.status)).length;
+  const nextSevenDays = canManage ? stats.jobs_next_7_days : mine?.count;
+  // Unpublished by the owner, or paused because the trial or plan ran out.
+  const takingBookings = business.is_published && billing?.state.hasAccess !== false;
   const link = `${siteConfig.bookingLinkPrefix}${business.slug}`;
   const liveCount = businesses.filter((item) => item.onboarding_completed_at).length;
 
@@ -72,7 +93,7 @@ async function Overview() {
   return (
     <>
       <PageHeader
-        eyebrow={business.is_published ? "You're live" : "Not published"}
+        eyebrow={takingBookings ? "You're live" : business.is_published ? "Paused" : "Not published"}
         title={business.name}
         description={`Here's today in ${business.timezone.replace(/_/g, " ")}.`}
         actions={
@@ -93,7 +114,15 @@ async function Overview() {
 
       <section className="map-grid relative mb-8 overflow-hidden rounded-[1.75rem] p-6 text-paper sm:p-8">
         <p className="label-tag relative text-sky">Your booking link</p>
-        <h2 className="relative mt-2 text-2xl font-extrabold sm:text-3xl">{business.name} is ready for bookings</h2>
+        <h2 className="relative mt-2 text-2xl font-extrabold sm:text-3xl">{business.name} {takingBookings ? "is ready for bookings" : "isn't taking bookings"}</h2>
+        {!takingBookings && canManage ? (
+          <p className="relative mt-2 text-paper/85">
+            {business.is_published ? "Pick a plan and your page opens again." : "Your page is paused."}{" "}
+            <Link href={business.is_published ? routes.billing : routes.bookingLink} className="font-semibold text-paper underline underline-offset-4">
+              {business.is_published ? "Choose a plan" : "Turn bookings on"}
+            </Link>
+          </p>
+        ) : null}
         <div className="relative mt-4 flex flex-wrap items-center gap-2">
           <span className="max-w-full break-all rounded-2xl bg-paper px-4 py-2 font-mono text-sm font-semibold text-ink" data-testid="booking-link">
             {link}
@@ -111,8 +140,8 @@ async function Overview() {
       </section>
 
       <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
-        <Stat label="Jobs today" value={stats.jobs_today ?? 0} />
-        <Stat label="Next 7 days" value={stats.jobs_next_7_days ?? 0} hint={stats.requests_waiting ? `${stats.requests_waiting} waiting for you to accept` : undefined} />
+        <Stat label={canManage ? "Jobs today" : "Your jobs today"} value={jobsToday ?? 0} />
+        <Stat label="Next 7 days" value={nextSevenDays ?? 0} hint={canManage && stats.requests_waiting ? `${stats.requests_waiting} waiting for you to accept` : undefined} />
         <Stat label="Customers" value={stats.customers ?? 0} />
         {canManage ? <Stat label="Collected this month" value={formatCents(stats.collected_this_month_cents ?? 0, business.currency)} /> : null}
       </div>
@@ -127,7 +156,7 @@ async function Overview() {
               </Link>
             }
           >
-            Today
+            {canManage ? "Today" : "Your day"}
           </CardTitle>
           {jobs?.length ? (
             <ul className="divide-y divide-line">
@@ -150,7 +179,7 @@ async function Overview() {
           ) : (
             <p className="flex items-center gap-2 rounded-xl bg-paper px-4 py-6 text-ink-soft">
               <CalendarDays className="size-5 text-brand-500" aria-hidden="true" />
-              Nothing on the books today.
+              {canManage ? "Nothing on the books today." : "No jobs assigned to you today."}
             </p>
           )}
         </Card>

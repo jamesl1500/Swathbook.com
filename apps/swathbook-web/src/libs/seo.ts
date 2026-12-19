@@ -84,7 +84,7 @@ export const softwareJsonLd = {
     "@type": "SoftwareApplication",
     name: siteConfig.name,
     applicationCategory: "BusinessApplication",
-    operatingSystem: "Web, iOS, Android",
+    operatingSystem: "Web",
     description: siteConfig.description,
     url: siteConfig.url,
     publisher: { "@id": organizationId },

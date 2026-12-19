@@ -72,7 +72,7 @@ const pages: TradePageCopy[] = [
                 answer: "Swathbook flags rain in your service area ahead of time. Pick the day, choose where the jobs should go, and customers get an email with their new time.",
             },
         ],
-        guides: ["stop-no-shows-with-deposits", "plan-a-service-route"],
+        guides: ["stop-no-shows-with-deposits", "plan-a-service-route", "how-to-price-service-jobs", "rainy-day-schedule-plan"],
     },
     {
         id: "house-cleaning",
@@ -108,7 +108,7 @@ const pages: TradePageCopy[] = [
                 answer: "Yes. The job report has a tip button, and tips go to your business in full with no Swathbook fee.",
             },
         ],
-        guides: ["stop-no-shows-with-deposits", "get-more-bookings-from-google"],
+        guides: ["stop-no-shows-with-deposits", "get-more-bookings-from-google", "how-to-price-service-jobs", "service-cancellation-policy-template"],
     },
     {
         id: "mobile-detailing",
@@ -144,7 +144,7 @@ const pages: TradePageCopy[] = [
                 answer: "Customers can pick more than one service in a single booking, so add-ons can be their own priced services.",
             },
         ],
-        guides: ["stop-no-shows-with-deposits", "plan-a-service-route"],
+        guides: ["stop-no-shows-with-deposits", "plan-a-service-route", "how-to-price-service-jobs", "service-cancellation-policy-template"],
     },
     {
         id: "plumbing",
@@ -180,7 +180,7 @@ const pages: TradePageCopy[] = [
                 answer: "The Crew plan covers routes for up to 5 drivers, and you assign each job to a team member.",
             },
         ],
-        guides: ["stop-no-shows-with-deposits", "get-more-bookings-from-google"],
+        guides: ["stop-no-shows-with-deposits", "get-more-bookings-from-google", "how-to-price-service-jobs", "service-cancellation-policy-template"],
     },
     {
         id: "pressure-washing",
@@ -216,7 +216,7 @@ const pages: TradePageCopy[] = [
                 answer: "Yes, per service. A common setup is no deposit on small jobs and 25% on full house washes.",
             },
         ],
-        guides: ["plan-a-service-route", "get-more-bookings-from-google"],
+        guides: ["plan-a-service-route", "get-more-bookings-from-google", "how-to-price-service-jobs", "rainy-day-schedule-plan"],
     },
     {
         id: "landscaping",
@@ -252,7 +252,7 @@ const pages: TradePageCopy[] = [
                 answer: "The Crew plan includes team invites, roles and routes for up to 5 drivers. Larger operations can talk to us about Fleet.",
             },
         ],
-        guides: ["stop-no-shows-with-deposits", "plan-a-service-route"],
+        guides: ["stop-no-shows-with-deposits", "plan-a-service-route", "how-to-price-service-jobs", "rainy-day-schedule-plan"],
     },
     {
         id: "pool-service",
@@ -288,7 +288,7 @@ const pages: TradePageCopy[] = [
                 answer: "Not yet. Recurring plans that rebook themselves are on the roadmap. Today you add each visit as a booking.",
             },
         ],
-        guides: ["plan-a-service-route", "stop-no-shows-with-deposits"],
+        guides: ["plan-a-service-route", "stop-no-shows-with-deposits", "how-to-price-service-jobs"],
     },
     {
         id: "handyman",
@@ -324,7 +324,7 @@ const pages: TradePageCopy[] = [
                 answer: "No. Your Swathbook link is a booking page with your services, prices, photos and service area. Share it on Google, Facebook or in texts.",
             },
         ],
-        guides: ["get-more-bookings-from-google", "stop-no-shows-with-deposits"],
+        guides: ["get-more-bookings-from-google", "stop-no-shows-with-deposits", "how-to-price-service-jobs", "service-cancellation-policy-template"],
     },
     {
         id: "mobile-pet-grooming",
@@ -360,7 +360,7 @@ const pages: TradePageCopy[] = [
                 answer: "No. They book from your link in any browser. They can sign in with their email later to see their bookings in one place.",
             },
         ],
-        guides: ["stop-no-shows-with-deposits", "get-more-bookings-from-google"],
+        guides: ["stop-no-shows-with-deposits", "get-more-bookings-from-google", "how-to-price-service-jobs", "service-cancellation-policy-template"],
     },
     {
         id: "leaf-cleanup",
@@ -396,7 +396,7 @@ const pages: TradePageCopy[] = [
                 answer: "Yes. Make it its own service and customers can add it to their cleanup in the same booking.",
             },
         ],
-        guides: ["plan-a-service-route", "stop-no-shows-with-deposits"],
+        guides: ["plan-a-service-route", "stop-no-shows-with-deposits", "how-to-price-service-jobs", "rainy-day-schedule-plan"],
     },
     {
         id: "pest-control",
@@ -432,7 +432,7 @@ const pages: TradePageCopy[] = [
                 answer: "You can book each visit today. Recurring plans that rebook themselves are on the roadmap.",
             },
         ],
-        guides: ["stop-no-shows-with-deposits", "get-more-bookings-from-google"],
+        guides: ["stop-no-shows-with-deposits", "get-more-bookings-from-google", "how-to-price-service-jobs", "service-cancellation-policy-template"],
     },
     {
         id: "painting",
@@ -468,7 +468,7 @@ const pages: TradePageCopy[] = [
                 answer: "You can list the job as priced by quote and add it to your schedule from the dashboard. Built-in quotes that customers approve online are on the roadmap.",
             },
         ],
-        guides: ["stop-no-shows-with-deposits", "get-more-bookings-from-google"],
+        guides: ["stop-no-shows-with-deposits", "get-more-bookings-from-google", "how-to-price-service-jobs", "rainy-day-schedule-plan"],
     },
     {
         id: "fencing",
@@ -504,7 +504,7 @@ const pages: TradePageCopy[] = [
                 answer: "On the Crew plan, invite your team, assign each job to a member and plan routes for up to 5 drivers.",
             },
         ],
-        guides: ["stop-no-shows-with-deposits", "get-more-bookings-from-google"],
+        guides: ["stop-no-shows-with-deposits", "get-more-bookings-from-google", "how-to-price-service-jobs", "rainy-day-schedule-plan"],
     },
     {
         id: "snow-removal",
@@ -540,7 +540,7 @@ const pages: TradePageCopy[] = [
                 answer: "Yes. Make per-visit plowing its own service and send the final bill after each visit for card payment.",
             },
         ],
-        guides: ["plan-a-service-route", "stop-no-shows-with-deposits"],
+        guides: ["plan-a-service-route", "stop-no-shows-with-deposits", "how-to-price-service-jobs"],
     },
 ];
 

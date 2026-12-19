@@ -7,6 +7,7 @@ import { CtaBand } from "@/components/marketing/cta-band";
 import { FaqList } from "@/components/marketing/faq-list";
 import { PaymentFeeCards } from "@/components/marketing/payment-fee-cards";
 import { Container, Eyebrow, SectionHeading } from "@/components/marketing/section";
+import { SignupLink } from "@/components/marketing/signup-link";
 import { JsonLd } from "@/components/seo/json-ld";
 import { buttonStyles } from "@/components/ui/button";
 import { findPlanPage, planPages } from "@/libs/marketing/plan-pages";
@@ -66,9 +67,15 @@ export default async function PlanPricingPage({ params }: PageProps<"/pricing/[p
                 </li>
               ))}
             </ul>
-            <Link href={byAgreement ? routes.contact : routes.signup} className={buttonStyles({ variant: "accent", className: "mt-8 w-full" })}>
-              {plan.cta}
-            </Link>
+            {byAgreement ? (
+              <Link href={routes.contact} className={buttonStyles({ variant: "accent", className: "mt-8 w-full" })}>
+                {plan.cta}
+              </Link>
+            ) : (
+              <SignupLink placement="plan" className={buttonStyles({ variant: "accent", className: "mt-8 w-full" })}>
+                {plan.cta}
+              </SignupLink>
+            )}
             <p className="mt-3 text-center text-sm text-ink-faint">
               {byAgreement ? "Priced by agreement." : "USD, billed monthly after a 7-day free trial. No credit card to start."}
             </p>

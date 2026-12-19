@@ -13,6 +13,7 @@
 import type Stripe from "stripe";
 import type { createAdminClient } from "@/libs/supabase/admin";
 import { swathbookFeeCents } from "@/libs/billing/fees";
+import { DEPOSIT_HOLD_MINUTES } from "@/libs/booking-policy";
 
 type AdminClient = ReturnType<typeof createAdminClient>;
 
@@ -64,7 +65,7 @@ export async function createBookingPayment(
     if (!booking) return { error: "We couldn't find that booking." };
     if (["cancelled", "no_show"].includes(booking.status)) return { error: "This booking was cancelled." };
     if (kind === "deposit" && booking.status === "pending_payment" && booking.hold_expires_at && new Date(booking.hold_expires_at) < new Date()) {
-        return { error: "This time was held for 15 minutes and has been released. Please book again." };
+        return { error: `This time was held for ${DEPOSIT_HOLD_MINUTES} minutes and has been released. Please book again.` };
     }
 
     let amountCents: number;

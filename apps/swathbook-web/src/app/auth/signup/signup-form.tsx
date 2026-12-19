@@ -7,6 +7,7 @@ import { Turnstile } from "@/components/security/turnstile";
 import { Field, FormMessage, Input } from "@/components/ui/field";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { siteConfig } from "@/libs/globals/site";
+import { SIGNUP_SOURCE_PARAM } from "@/libs/marketing/signup-source";
 import { slugify } from "@/libs/utils";
 import { signUp, type AuthFormState } from "../actions";
 import { PasswordInput } from "../_components/password-input";
@@ -22,6 +23,7 @@ export function SignupForm() {
         <ClaimedSlug fallback={state.values?.slug} />
         <HiddenParamInput name="next" />
         <HiddenParamInput name="trade" />
+        <HiddenParamInput name={SIGNUP_SOURCE_PARAM} />
       </Suspense>
 
       <FormMessage>{state.error}</FormMessage>
@@ -66,10 +68,14 @@ export function SignupForm() {
 }
 
 /**
- * Carries the slug from the landing page's "Claim it" form through signup.
+ * Carries what they typed on the landing page through signup: the link, and the
+ * business name when it was one ("Joe's Lawn Care", but not "joes-lawn-care").
  */
 function ClaimedSlug({ fallback }: { fallback?: string }) {
-  const slug = slugify(useSearchParams().get("slug") ?? fallback ?? "");
+  const params = useSearchParams();
+  const typed = params.get("business") ?? params.get("slug") ?? fallback ?? "";
+  const slug = slugify(typed);
+  const name = typed.trim() === slug ? "" : typed.trim();
   if (!slug) return null;
 
   return (
@@ -79,6 +85,7 @@ function ClaimedSlug({ fallback }: { fallback?: string }) {
         Saving <strong className="font-mono">{siteConfig.bookingLinkPrefix}{slug}</strong> for you
       </span>
       <input type="hidden" name="slug" value={slug} />
+      {name ? <input type="hidden" name="business" value={name} /> : null}
     </div>
   );
 }

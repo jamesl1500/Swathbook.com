@@ -13,15 +13,18 @@ import { ClaimLinkForm } from "@/components/marketing/claim-link-form";
 import { CtaBand } from "@/components/marketing/cta-band";
 import { FaqList } from "@/components/marketing/faq-list";
 import { TalkToUsCard } from "@/components/marketing/talk-to-us";
+import { PagePreviewBuilder } from "@/components/marketing/page-preview-builder";
 import { HeroShowcase } from "@/components/marketing/hero-showcase";
 import { PricingCards } from "@/components/marketing/pricing-cards";
 import { PillarVisual } from "@/components/marketing/pillar-visual";
 import { Container, Eyebrow, SectionHeading } from "@/components/marketing/section";
 import { TradeMarquee } from "@/components/marketing/trade-marquee";
+import { TrialPoints } from "@/components/marketing/trial-points";
 import { siteConfig } from "@/libs/globals/site";
 import { patchwork, pillars, standoutFeatures, supportingFeatures, trades } from "@/libs/marketing/content";
-import { routes, tradeLandingPath } from "@/libs/routes";
-import { faqJsonLd, softwareJsonLd } from "@/libs/seo";
+import { findFeaturePage, pillarFeature } from "@/libs/marketing/feature-pages";
+import { featurePath, routes, tradeLandingPath } from "@/libs/routes";
+import { faqJsonLd, pageMetadata, softwareJsonLd } from "@/libs/seo";
 import { formatPrice } from "@/libs/utils";
 import { JsonLd } from "@/components/seo/json-ld";
 
@@ -43,9 +46,12 @@ const steps = [
   },
 ];
 
-export const metadata: Metadata = {
-  alternates: { canonical: routes.home },
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Field Service Booking, Payments & Route Planning",
+  description:
+    "One link that books jobs, takes deposits, gets you paid and plans your route. For cleaners, detailers, lawn care and more. Free for 7 days, no credit card.",
+  path: routes.home,
+});
 
 export default function HomePage() {
   return (
@@ -53,6 +59,7 @@ export default function HomePage() {
       <JsonLd data={[softwareJsonLd, faqJsonLd()]} />
       <Hero />
       <TradeMarquee />
+      <TryIt />
       <HowItWorks />
       <Pillars />
       <Patchwork />
@@ -69,6 +76,12 @@ export default function HomePage() {
           <div className="mt-14">
             <PricingCards />
           </div>
+          <p className="mt-10 text-center text-ink-soft">
+            Not sure it&apos;s worth it?{" "}
+            <Link href={routes.noShowCalculator} className="font-semibold text-brand-600 underline-offset-4 hover:underline">
+              See what no-shows cost you in a year
+            </Link>
+          </p>
         </Container>
       </section>
       <section className="border-t border-line bg-paper-deep/50 pb-8 pt-24">
@@ -121,25 +134,37 @@ function Hero() {
 
           <ClaimLinkForm className="mt-9" />
 
-          <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink-soft">
-            {["7-day free trial", "Live in about 5 minutes", "No contracts"].map((item) => (
-              <li key={item} className="inline-flex items-center gap-1.5">
-                <Check className="size-4 text-brand-500" aria-hidden="true" />
-                {item}
-              </li>
-            ))}
-          </ul>
+          <TrialPoints className="mt-5 text-ink-soft" items={["Free for 7 days", "No credit card", "Live in about 5 minutes"]} />
 
           <a
-            href="#how-it-works"
+            href="#try-it"
             className="mt-10 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-ink-soft hover:text-ink"
           >
-            See how it works
+            See your own page first
             <ArrowDown className="size-4" aria-hidden="true" />
           </a>
         </div>
 
         <HeroShowcase />
+      </Container>
+    </section>
+  );
+}
+
+/** Lets visitors see their own booking page before they give us anything. */
+function TryIt() {
+  return (
+    <section id="try-it" className="scroll-mt-20 pt-24">
+      <Container>
+        <SectionHeading
+          eyebrow="Try it now"
+          title="See your booking page before you sign up"
+          description="Type your business name and pick your trade. This is the starter page you'd get, with prices you can change."
+          align="center"
+        />
+        <div className="mt-12">
+          <PagePreviewBuilder />
+        </div>
       </Container>
     </section>
   );
@@ -217,6 +242,7 @@ function Pillars() {
                       </li>
                     ))}
                   </ul>
+                  <FeatureLink slug={pillarFeature[pillar.kicker]} />
                 </div>
                 <div className="map-grid-light flex min-h-80 items-center justify-center rounded-[2rem] p-6 sm:p-10">
                   <PillarVisual kicker={pillar.kicker} />
@@ -227,6 +253,17 @@ function Pillars() {
         </div>
       </Container>
     </section>
+  );
+}
+
+function FeatureLink({ slug }: { slug: string }) {
+  const feature = findFeaturePage(slug);
+  if (!feature) return null;
+  return (
+    <Link href={featurePath(slug)} className="mt-6 inline-flex min-h-11 items-center gap-1.5 font-semibold text-brand-600 hover:text-brand-700">
+      How {feature.name.toLowerCase()} works
+      <ArrowRight className="size-4" aria-hidden="true" />
+    </Link>
   );
 }
 
@@ -308,7 +345,7 @@ function SupportingFeatures() {
           {standoutFeatures.map((feature) => (
             <Link
               key={feature.id}
-              href={`${routes.features}#${feature.id}`}
+              href={featurePath(feature.id)}
               className="inline-flex min-h-11 items-center rounded-full border border-line bg-card px-3.5 font-semibold text-ink hover:border-brand-200 hover:text-brand-700"
             >
               {feature.title}

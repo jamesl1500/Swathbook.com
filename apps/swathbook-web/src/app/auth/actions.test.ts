@@ -91,7 +91,7 @@ describe("signUp", () => {
             password: "long-enough",
             options: {
                 emailRedirectTo: "http://localhost:3000/auth/confirm?next=%2Fonboarding",
-                data: { full_name: "Dana Field", desired_slug: "green-acres", desired_trade: null },
+                data: { full_name: "Dana Field", desired_slug: "green-acres", desired_trade: null, desired_business_name: null, signup_source: null },
             },
         });
     });
@@ -103,6 +103,18 @@ describe("signUp", () => {
 
         await expectRedirect(signUp({}, form({ ...valid, trade: "<script>" })), "/auth/verify_email?email=dana%40example.com");
         expect(state.supabase.auth.signUp.mock.calls[1][0].options.data.desired_trade).toBeNull();
+    });
+
+    it("keeps the business name and where the signup came from", async () => {
+        state.supabase.auth.signUp.mockResolvedValue({ data: { user: { id: "u1" }, session: null }, error: null });
+        await expectRedirect(signUp({}, form({ ...valid, business: " Joe's Pool & Spa ", from: "home:preview" })), "/auth/verify_email?email=dana%40example.com");
+        expect(state.supabase.auth.signUp.mock.calls[0][0].options.data).toMatchObject({ desired_business_name: "Joe's Pool & Spa", signup_source: "home:preview" });
+
+        await expectRedirect(signUp({}, form({ ...valid, from: "<script>" })), "/auth/verify_email?email=dana%40example.com");
+        expect(state.supabase.auth.signUp.mock.calls[1][0].options.data.signup_source).toBeNull();
+
+        await expectRedirect(signUp({}, form({ ...valid, next: "/invite/abc" })), "/auth/verify_email?email=dana%40example.com");
+        expect(state.supabase.auth.signUp.mock.calls[2][0].options.data.signup_source).toBe("invite");
     });
 
     it("goes straight to onboarding when confirmation is off", async () => {

@@ -1,9 +1,8 @@
-import Link from "next/link";
 import { Check } from "lucide-react";
-import { routes } from "@/libs/routes";
 import { buttonStyles } from "@/components/ui/button";
 import { CARD_PROCESSING, SWATHBOOK_FEE_LABEL, estimateTakeHome } from "@/libs/billing/fees";
 import { formatCents } from "@/libs/utils";
+import { SignupLink } from "./signup-link";
 
 /** The worked example: a $200 job paid in full by card. */
 const EXAMPLE_JOB_CENTS = 20_000;
@@ -40,9 +39,9 @@ export function PaymentFeeCards() {
             </li>
           ))}
         </ul>
-        <Link href={routes.signup} className={buttonStyles({ variant: "accent", className: "mt-8 w-full sm:w-auto sm:self-start" })}>
+        <SignupLink placement="fees" className={buttonStyles({ variant: "accent", className: "mt-8 w-full sm:w-auto sm:self-start" })}>
           Start free trial
-        </Link>
+        </SignupLink>
       </div>
 
       <div className="flex flex-col rounded-[1.75rem] border border-line bg-card p-7 sm:p-9">

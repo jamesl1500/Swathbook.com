@@ -1,9 +1,8 @@
-import Link from "next/link";
 import { ArrowRight, CalendarCheck, Check, Clock, HandCoins, Link2, Mail, Route, Wallet } from "lucide-react";
 import { siteConfig } from "@/libs/globals/site";
 import { trades } from "@/libs/marketing/content";
-import { routes } from "@/libs/routes";
 import { cn } from "@/libs/utils";
+import { SignupLink } from "./signup-link";
 
 /*
  * Right-hand visuals for the inner pages' heroes, so the top of each page is
@@ -87,13 +86,13 @@ export function PlanIncludesAside() {
           <span className="block font-semibold">7-day free trial</span>
           <span className="text-ink-soft">No credit card needed</span>
         </span>
-        <Link
-          href={routes.signup}
+        <SignupLink
+          placement="aside"
           className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-brand-600 px-4 text-sm font-semibold text-paper hover:bg-brand-700"
         >
           Get your link
           <ArrowRight className="size-4" aria-hidden="true" />
-        </Link>
+        </SignupLink>
       </div>
     </div>
   );
