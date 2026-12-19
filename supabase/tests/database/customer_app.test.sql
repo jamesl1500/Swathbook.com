@@ -39,14 +39,14 @@ insert into public.services (id, business_id, name, price_type, price_cents, dur
 -- Cara books both businesses (once with different letter case); Dan books one.
 create temp table cara1 as
 select * from public.create_booking('10000000-0000-0000-0000-000000000001', array['50000000-0000-0000-0000-000000000001']::uuid[],
-    date_trunc('hour', now()) + interval '3 days', '{"full_name":"Cara Customer","email":"cara@example.com","phone":"512-555-0101"}',
+    ((now() at time zone 'America/Chicago')::date + time '10:00') at time zone 'America/Chicago' + interval '3 days', '{"full_name":"Cara Customer","email":"cara@example.com","phone":"512-555-0101"}',
     '{"line1":"1 Elm St","city":"Austin","region":"TX","postal_code":"78701"}');
 create temp table cara2 as
 select * from public.create_booking('10000000-0000-0000-0000-000000000002', array['50000000-0000-0000-0000-000000000003']::uuid[],
-    date_trunc('hour', now()) + interval '4 days', '{"full_name":"Cara Customer","email":"CARA@example.com"}', '{"line1":"1 Elm St"}');
+    ((now() at time zone 'America/Chicago')::date + time '10:00') at time zone 'America/Chicago' + interval '4 days', '{"full_name":"Cara Customer","email":"CARA@example.com"}', '{"line1":"1 Elm St"}');
 create temp table dan1 as
 select * from public.create_booking('10000000-0000-0000-0000-000000000001', array['50000000-0000-0000-0000-000000000001']::uuid[],
-    date_trunc('hour', now()) + interval '5 days', '{"full_name":"Dan","email":"dan@example.com"}', '{"line1":"2 Elm St"}');
+    ((now() at time zone 'America/Chicago')::date + time '10:00') at time zone 'America/Chicago' + interval '5 days', '{"full_name":"Dan","email":"dan@example.com"}', '{"line1":"2 Elm St"}');
 -- Worked out up front: customers cannot read the bookings table directly.
 create temp table moves as
 select (select scheduled_start + interval '1 day' from public.bookings where id = (select booking_id from cara1)) as cara1_next;
@@ -107,7 +107,7 @@ select t.expect_error(format('select public.reschedule_my_booking(%L, %L)', (sel
                       'booking_not_found', 'or move it');
 select t.ok((select count(*) = 0 from public.my_reschedule_slots((select booking_id from dan1))), 'or see times for it');
 
-select t.ok((select count(*) > 0 from public.my_reschedule_slots((select booking_id from cara1), (now() + interval '3 days')::date, 2)),
+select t.ok((select count(*) > 0 from public.my_reschedule_slots((select booking_id from cara1), (now() at time zone 'America/Chicago')::date + 3, 2)),
             'she sees open times for her own booking');
 select t.ok((select public.reschedule_my_booking((select booking_id from cara1), (select cara1_next from moves))
              = (select cara1_next from moves)), 'and moves it');
